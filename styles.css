@@ -218,7 +218,6 @@ p { text-wrap: pretty; }
 
 .support-card { background: var(--card); border: 1px solid color-mix(in srgb, var(--accent) 32%, var(--hairline)); border-radius: 24px; padding: 36px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px; }
 .support-copy { max-width: 620px; }
-.support-note { margin-top: 12px !important; font-family: var(--mono); font-size: 0.8rem; color: var(--accent) !important; }
 .site-footer { padding: 36px 0; color: var(--muted); font-size: 0.9rem; border-top: 1px solid var(--hairline); }
 .footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; }
 .footer-inner a { display: inline-flex; align-items: center; min-height: 44px; }

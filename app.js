@@ -105,12 +105,5 @@
       }
       return;
     }
-
-    const supportBtn = target.closest('#dodo-support-btn');
-    if (supportBtn && (supportBtn.getAttribute('href') ?? '').includes('REPLACE_WITH_YOUR_PRODUCT_ID')) {
-      event.preventDefault();
-      const note = document.getElementById('dodo-config-note');
-      if (note) note.hidden = false;
-    }
   });
 })();
