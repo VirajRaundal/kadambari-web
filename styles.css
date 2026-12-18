@@ -247,33 +247,37 @@ p { text-wrap: pretty; }
 /* Mobile Breakpoint (below 768px) */
 @media (max-width: 767px) {
   .container { width: min(1160px, 100% - 32px); }
+  .mobile-drawer-inner > a { justify-content: center; text-align: center; }
   .hero { padding: 24px 0 48px; }
   .hero-grid { gap: 32px; }
-  .hero-copy { padding-top: 0; }
-  .hero h1 { font-size: clamp(2rem, 8.5vw, 2.6rem); line-height: 1.12; }
-  .hero-lead { font-size: 1rem; line-height: 1.6; }
-  .cta-row { flex-direction: column; gap: 12px; }
+  .hero-copy { padding-top: 0; display: flex; flex-direction: column; align-items: center; text-align: center; }
+  .hero h1 { font-size: clamp(2rem, 8.5vw, 2.6rem); line-height: 1.12; text-align: center; }
+  .hero-lead { font-size: 1rem; line-height: 1.6; text-align: center; }
+  .cta-row { flex-direction: column; gap: 12px; width: 100%; }
   .cta-row .btn, .support-actions, .btn-support { width: 100%; }
-  .showcase-wrap { align-items: stretch; }
+  .hero-meta { justify-content: center; }
+  .showcase-wrap { align-items: center; }
   .phone-frame { margin: 0 auto; width: min(296px, 100%); height: 556px; }
-  .preview-caption { max-width: none; font-size: 0.875rem; text-align: left; }
-  .showcase-controls { justify-content: flex-start; max-width: none; }
+  .preview-caption { max-width: none; font-size: 0.875rem; text-align: center; }
+  .showcase-controls { justify-content: center; max-width: none; }
   .pledge-band { padding: 32px 0; }
   .pledge-grid, .features-grid, .mod-map { grid-template-columns: 1fr; gap: 16px; }
+  .stat-item { text-align: center; }
   .stat-item:nth-last-child(-n+2) { border-bottom: 1px solid var(--hairline); padding-bottom: 16px; }
   .stat-item:last-child { border-bottom: none; padding-bottom: 0; }
   .section { padding: 48px 0; }
-  .section-header { margin-bottom: 24px; }
-  .section-header h2, .manifest-panel h2, .download-box h2, .support-card h2 { font-size: clamp(1.65rem, 7vw, 2.15rem); line-height: 1.18; }
-  .section-header p, .manifest-panel p, .download-box p, .support-card p, .guide-panel p, .feature-card p, .mod-row div, .step-list li, .stat-label { font-size: 1rem; line-height: 1.6; text-align: left; }
-  .format-pill { width: 100%; justify-content: flex-start; }
-  .feature-card, .guide-panel, .manifest-panel, .download-box, .support-card { padding: 20px 16px; border-radius: 20px; gap: 16px; }
-  .code-block { padding: 16px; border-radius: 12px; font-size: 0.82rem; }
-  .copy-btn { min-height: 44px; min-width: 44px; }
-  .code-block pre { padding-right: 0; padding-top: 56px; }
+  .section-header { margin: 0 auto 24px; text-align: center; }
+  .section-header h2, .manifest-panel h2, .download-box h2, .support-card h2 { font-size: clamp(1.65rem, 7vw, 2.15rem); line-height: 1.18; text-align: center; }
+  .section-header p, .manifest-panel p, .download-box p, .support-card p, .guide-panel p, .feature-card p, .mod-row div, .step-list li, .stat-label { font-size: 1rem; line-height: 1.6; text-align: center; }
+  .format-pill { width: 100%; justify-content: center; text-align: center; }
+  .feature-card, .guide-panel, .manifest-panel, .download-box, .support-card { padding: 20px 16px; border-radius: 20px; gap: 16px; text-align: center; }
+  .feature-card { align-items: center; }
+  .code-block { padding: 16px; border-radius: 12px; font-size: 0.82rem; text-align: left; }
+  .code-block pre { padding-right: 0; padding-top: 56px; text-align: left; }
   .guide-tabs { display: grid; grid-template-columns: 1fr; gap: 8px; }
-  .guide-tab { width: 100%; justify-content: flex-start; }
-  .mod-row { border-radius: 12px; }
+  .guide-tab { width: 100%; justify-content: center; }
+  .mod-row { border-radius: 12px; text-align: center; }
+  .step-list li { flex-direction: column; align-items: center; gap: 8px; }
   .site-footer { padding: 32px 0; }
-  .footer-inner { flex-direction: column; gap: 8px; }
+  .footer-inner { flex-direction: column; align-items: center; text-align: center; gap: 8px; }
 }
