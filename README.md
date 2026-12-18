@@ -13,7 +13,10 @@ Static, zero-tracker landing page for **[Vellum](https://github.com/VirajRaundal
 
 All APK downloads resolve straight from the main app repository’s [GitHub Releases](https://github.com/VirajRaundal/vellum/releases) so static assets stay tiny and well under Cloudflare Pages' 25 MiB per-file limit.
 
-## Activate Dodo Payments Support Button
-1. In the [Dodo Payments Dashboard](https://app.dodopayments.com), create a one-time / pay-what-you-want donation product and copy its Checkout Payment Link (`https://checkout.dodopayments.com/buy/pdt_...`).
-2. Replace `https://checkout.dodopayments.com/buy/pdt_REPLACE_WITH_YOUR_PRODUCT_ID` on `#dodo-support-btn` in `index.html` with your live link and push to `main`.
+## Activate Support & Sponsor Slots
+1. In your payment dashboard, create:
+   - A one-time / pay-what-you-want support link -> replace `pdt_REPLACE_WITH_YOUR_PRODUCT_ID` on `#dodo-support-btn` in `index.html`.
+   - A monthly subscription link for sponsor slots -> replace `SPONSOR_CONFIG.checkoutUrl` (and adjust `priceLabel` if desired) in `app.js`.
+2. When a supporter reserves a slot, add `{ name, tagline, url, logo }` to `SPONSOR_CONFIG.slots` in `app.js` and push to `main`.
+
 

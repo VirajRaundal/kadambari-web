@@ -313,6 +313,19 @@
       </div>
     </section>
 
+    <!-- Supported By Strip -->
+    <section id="supported-by" class="supported-band" aria-label="Supported by">
+      <div class="container">
+        <div class="supported-head">
+          <span class="supported-kicker">Supported by</span>
+          <button class="supported-cta" type="button" data-open-sponsor>
+            Sponsor a slot &nearr;
+          </button>
+        </div>
+        <div id="supported-slots-grid" class="supported-grid"></div>
+      </div>
+    </section>
+
     <!-- Features -->
     <section id="features" class="section">
       <div class="container">
@@ -634,6 +647,146 @@ open ios/Runner.xcworkspace
       </div>
     </div>
   </footer>
+
+  <!-- Sponsor a Slot Modal -->
+  <div id="sponsor-modal" class="modal-backdrop" hidden aria-hidden="true">
+    <div
+      class="sponsor-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="sponsor-modal-title"
+    >
+      <div class="sponsor-modal-scroll">
+        <div class="sponsor-modal-top">
+          <div class="sponsor-modal-icon" aria-hidden="true">
+            <svg class="v-icon-svg" viewBox="0 0 24 24"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg>
+          </div>
+          <button
+            id="sponsor-modal-close"
+            class="sponsor-close-btn"
+            type="button"
+            aria-label="Close sponsor dialog"
+          >
+            &times;
+          </button>
+        </div>
+
+        <h2 id="sponsor-modal-title" class="sponsor-title">Sponsor a slot</h2>
+        <p class="sponsor-desc">
+          Four slots on the Vellum home page: your logo, your name, a line about what it does and a
+          link — styled like the rest of the page. No tracking pixels, no pop-ups.
+        </p>
+        <p class="sponsor-subdesc">
+          Billed monthly &middot; cancel any time. Placed manually after review.
+        </p>
+
+        <div class="sponsor-tier-head">
+          <span>Homepage placement</span>
+          <span id="sponsor-price-label" class="sponsor-price">$149 / month</span>
+        </div>
+        <div class="sponsor-tier-sub">A card directly below Vellum’s privacy metrics, plus phone strip</div>
+
+        <div id="modal-slot-picker" class="slot-picker-row"></div>
+
+        <div class="sponsor-form-grid">
+          <div class="field-group">
+            <label for="sp-name">Name to show</label>
+            <input id="sp-name" type="text" maxlength="28" placeholder="Acme" />
+          </div>
+          <div class="field-group">
+            <label for="sp-link">Link</label>
+            <input id="sp-link" type="text" maxlength="120" placeholder="acme.com" />
+          </div>
+        </div>
+
+        <div class="field-group" style="margin-top:14px;">
+          <div class="field-label-row">
+            <label for="sp-tagline">What it does</label>
+            <span id="sp-tagline-count" class="char-counter">0 / 40</span>
+          </div>
+          <input
+            id="sp-tagline"
+            type="text"
+            maxlength="40"
+            placeholder="Invoices that send themselves"
+          />
+        </div>
+
+        <div class="field-group" style="margin-top:14px;">
+          <label>Logo</label>
+          <div class="logo-upload-row">
+            <div id="sp-logo-drop" class="logo-drop-box" aria-hidden="true">
+              <svg class="v-icon-svg" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            </div>
+            <div>
+              <input
+                id="sp-logo-input"
+                type="file"
+                accept="image/png,image/jpeg,image/webp,image/svg+xml"
+                hidden
+              />
+              <button id="sp-logo-btn" class="upload-logo-btn" type="button">Upload logo</button>
+              <div class="upload-hint">PNG, JPG, WebP or SVG &middot; a square logo looks best</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="live-preview-box">
+          <div class="live-preview-hdr">
+            <span>Preview</span>
+            <span>Spot #<span id="preview-slot-num">1</span> &middot; updates as you type</span>
+          </div>
+
+          <div class="preview-sublabel">ON A COMPUTER</div>
+          <div class="preview-card-desktop">
+            <div id="preview-logo-desktop" class="preview-badge">Y</div>
+            <div style="min-width:0;">
+              <div id="preview-name-desktop" class="preview-name">Your app</div>
+              <div id="preview-tag-desktop" class="preview-tag">What it does, in a few words</div>
+            </div>
+          </div>
+
+          <div class="preview-sublabel" style="margin-top:12px;">ON A PHONE</div>
+          <div class="preview-card-phone">
+            <div id="preview-logo-phone" class="preview-badge small">Y</div>
+            <span id="preview-name-phone" class="preview-name-inline">Your app</span>
+            <span id="preview-tag-phone" class="preview-tag-inline">What it does, in a few words</span>
+          </div>
+          <div class="preview-footnote">
+            On phones, supporter badges share one clean strip across the screen.
+          </div>
+        </div>
+
+        <div class="sponsor-form-grid" style="margin-top:16px;">
+          <div class="field-group">
+            <label for="sp-owner">Your name</label>
+            <input id="sp-owner" type="text" maxlength="60" placeholder="Alex Morgan" />
+          </div>
+          <div class="field-group">
+            <label for="sp-email">Email (for the receipt)</label>
+            <input id="sp-email" type="email" maxlength="100" placeholder="alex@acme.com" />
+          </div>
+        </div>
+
+        <div class="field-group" style="margin-top:14px;">
+          <label for="sp-notes">Anything else (optional)</label>
+          <textarea
+            id="sp-notes"
+            rows="2"
+            maxlength="240"
+            placeholder="Questions, preferred start date"
+          ></textarea>
+        </div>
+      </div>
+
+      <div class="sponsor-modal-footer">
+        <p id="sponsor-form-status" class="sponsor-status" hidden></p>
+        <button id="sponsor-submit-btn" class="sponsor-pay-btn" type="button">
+          Continue to payment &mdash; $149/month
+        </button>
+      </div>
+    </div>
+  </div>
 
   <script src="app.js"></script>
 </body>
