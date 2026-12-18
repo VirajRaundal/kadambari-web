@@ -3,7 +3,7 @@
 Static, zero-tracker landing page for **[Kadambari](https://github.com/VirajRaundal/kadambari)**, an offline reader for PDF, Word (`DOCX`/`DOC`), EPUB, TXT, and MOBI.
 
 ## Deploy to Cloudflare Pages
-1. Connect your website repository (`VirajRaundal/kadambari-web` or `VirajRaundal/vellum-web`) in **Cloudflare Dashboard → Workers & Pages → Create → Pages**.
+1. Connect your website repository (`VirajRaundal/kadambari-web`) in **Cloudflare Dashboard → Workers & Pages → Create → Pages**.
 2. Set:
    - **Production branch:** `main`
    - **Framework preset:** `None`
