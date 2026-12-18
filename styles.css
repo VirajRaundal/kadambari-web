@@ -169,8 +169,8 @@ p { text-wrap: pretty; }
 .v-xray-screen.daylight .v-xray-spotlight { color: #151412; background: rgba(180,83,9,0.1); }
 .v-xray-step-btn { padding: 6px 12px; border-radius: 999px; background: #2C2720; color: #E7DFD3; font-size: 0.62rem; font-weight: 700; }
 
-.preview-caption { font-family: var(--mono); font-size: 0.78rem; line-height: 1.5; color: var(--muted); text-align: left; max-width: 340px; }
-.showcase-controls { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; max-width: 470px; }
+.preview-caption { font-family: var(--mono); font-size: 0.78rem; line-height: 1.5; color: var(--muted); text-align: center; max-width: 390px; margin: 0 auto; }
+.showcase-controls { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; max-width: 480px; margin: 0 auto; }
 .chip-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--hairline); background: var(--card); color: var(--muted); font-size: 0.8rem; font-weight: 600; cursor: pointer; }
 .chip-btn.active, .chip-btn:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
 
@@ -201,6 +201,11 @@ p { text-wrap: pretty; }
 .feature-card p { margin: 0; color: var(--muted); font-size: 0.96rem; line-height: 1.6; }
 
 .manifest-panel, .download-box { background: var(--surface); border: 1px solid var(--hairline); border-radius: 24px; padding: 36px; display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: center; }
+.privacy-card { background: var(--code-bg); color: var(--code-ink); border-radius: 16px; padding: 24px; display: flex; flex-direction: column; gap: 16px; border: 1px solid rgba(255,255,255,0.08); }
+.privacy-point { padding-bottom: 14px; border-bottom: 1px solid rgba(255,255,255,0.09); }
+.privacy-point:last-child { padding-bottom: 0; border-bottom: none; }
+.privacy-point-title { font-family: var(--serif); font-size: 1.05rem; font-weight: 600; color: #FFFFFF; margin-bottom: 4px; }
+.privacy-point-desc { font-size: 0.9rem; line-height: 1.55; color: #C5BFB4; }
 .code-block { background: var(--code-bg); color: var(--code-ink); border-radius: 14px; padding: 16px 20px; font-family: var(--mono); font-size: 0.82rem; line-height: 1.65; overflow-x: auto; max-width: 100%; position: relative; border: 1px solid rgba(255,255,255,0.08); }
 .code-block pre { margin: 0; padding-right: 76px; }
 .manifest-panel .code-block pre { white-space: pre-wrap; overflow-wrap: anywhere; }
@@ -254,10 +259,11 @@ p { text-wrap: pretty; }
   .hero-lead { font-size: 1rem; line-height: 1.6; }
   .cta-row { flex-direction: column; gap: 12px; }
   .cta-row .btn, .support-actions, .btn-support { width: 100%; }
-  .showcase-wrap { align-items: stretch; }
+  .showcase-wrap { align-items: center; }
   .phone-frame { margin: 0 auto; width: min(296px, 100%); height: 556px; }
-  .preview-caption { max-width: none; font-size: 0.875rem; text-align: left; }
-  .showcase-controls { justify-content: flex-start; max-width: none; }
+  .preview-caption { max-width: 390px; font-size: 0.85rem; text-align: center; }
+  .showcase-controls { justify-content: center; max-width: none; }
+  .privacy-card { padding: 20px 16px; }
   .pledge-band { padding: 32px 0; }
   .pledge-grid, .features-grid, .mod-map { grid-template-columns: 1fr; gap: 16px; }
   .stat-item:nth-last-child(-n+2) { border-bottom: 1px solid var(--hairline); padding-bottom: 16px; }

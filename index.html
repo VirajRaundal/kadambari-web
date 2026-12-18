@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Vellum — Air-Gapped Native Reflow Reader for PDF, Word, EPUB, TXT &amp; MOBI</title>
+  <title>Vellum — Offline Book &amp; PDF Reader for Android &amp; iOS</title>
   <meta
     name="description"
-    content="A 100% offline, open-source book and document reader powered by Flutter & Rust. Zero internet permission, zero tracking, geometric PDF reflow, X-Ray Source Peek, and on-device OCR."
+    content="A free, 100% offline reading app for PDF, Word, EPUB, TXT, and MOBI files. Turn messy PDFs into clean pages, look up words offline, export your highlights and notes anytime, and keep your library private."
   />
   <link rel="stylesheet" href="styles.css" />
 </head>
@@ -16,7 +16,7 @@
       <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true"></span>VELLUM</a>
       <nav class="nav-links" aria-label="Primary">
         <a href="#features">Features</a>
-        <a href="#privacy">Privacy Proof</a>
+        <a href="#privacy">Privacy</a>
         <a href="#modify">Build &amp; Modify</a>
         <a href="#download">Download</a>
         <a href="#support">Support</a>
@@ -33,7 +33,7 @@
     <nav id="mobile-drawer" class="mobile-drawer" aria-label="Mobile Navigation" hidden>
       <div class="container mobile-drawer-inner">
         <a href="#features">Features</a>
-        <a href="#privacy">Privacy Proof</a>
+        <a href="#privacy">Privacy</a>
         <a href="#modify">Build &amp; Modify</a>
         <a href="#download">Download</a>
         <a href="#support">Support Vellum</a>
@@ -51,22 +51,21 @@
         <div class="hero-copy">
           <div class="eyebrow">
             <span class="eyebrow-dot" aria-hidden="true"></span>
-            100% Offline &middot; Zero Internet Permission &middot; MIT Open Source
+            100% Offline &middot; Private Reading
           </div>
           <h1>Reading, <em>unchained</em> from the cloud.</h1>
           <p class="hero-lead">
-            Vellum is a Rust &amp; Flutter reading sanctuary that transforms static PDFs,
-            Word documents, EPUBs, TXT, and MOBI files into tactile, typeset prose on a
-            hardware-accelerated native canvas. No accounts, no telemetry, no WebViews — ever.
+            Vellum turns stiff PDFs, Word documents, EPUBs, TXT, and MOBI files into clean,
+            book-style pages that are easy on your eyes. No accounts, no tracking, and no internet needed.
           </p>
           <div class="cta-row">
             <a class="btn btn-primary" href="#download">Download for Android</a>
-            <a class="btn btn-secondary" href="#modify">Build &amp; Modify Code</a>
+            <a class="btn btn-secondary" href="#modify">Build It Yourself</a>
           </div>
           <div class="hero-meta">
-            <span>Android 9+ (ARM64)</span><span>&middot;</span>
-            <span>iOS Source Build via Xcode</span><span>&middot;</span>
-            <span>Free &amp; Auditable (MIT)</span>
+            <span>Android 9+</span><span>&middot;</span>
+            <span>iOS via Xcode</span><span>&middot;</span>
+            <span>100% Free</span>
           </div>
         </div>
 
@@ -195,13 +194,13 @@
             </div>
           </div>
 
-          <div id="preview-caption" class="preview-caption">Tap ( &bull;&bull;&bull; ) below the prose anytime to summon Vellum’s HUD &amp; Typography studio</div>
+          <div id="preview-caption" class="preview-caption">Tap ( &bull;&bull;&bull; ) at the bottom anytime to open Vellum’s controls and theme menu</div>
           <div class="showcase-controls" aria-label="Interactive preview modes">
             <button class="chip-btn active" type="button" data-vellum-mode="reader">Reader</button>
             <button class="chip-btn" type="button" data-vellum-mode="library">Library</button>
-            <button class="chip-btn" type="button" data-vellum-mode="hud">Controls HUD</button>
-            <button class="chip-btn" type="button" data-vellum-mode="typography">Typography Aa</button>
-            <button class="chip-btn" type="button" data-vellum-mode="xray">X-Ray Peek</button>
+            <button class="chip-btn" type="button" data-vellum-mode="hud">Quick Controls</button>
+            <button class="chip-btn" type="button" data-vellum-mode="typography">Appearance Aa</button>
+            <button class="chip-btn" type="button" data-vellum-mode="xray">Original Page</button>
           </div>
         </div>
       </div>
@@ -209,35 +208,35 @@
 
     <section class="pledge-band">
       <div class="container pledge-grid">
-        <div class="stat-item"><div class="stat-num">0 Bytes</div><div class="stat-label">Uploaded, synced, or tracked. No analytics or telemetry SDKs.</div></div>
-        <div class="stat-item"><div class="stat-num">0 KB WebView</div><div class="stat-label">Rendered natively via TextPainter + CustomPainter 5-page LRU pool.</div></div>
-        <div class="stat-item"><div class="stat-num">6 Formats</div><div class="stat-label">PDF, DOCX, DOC, EPUB, TXT, and MOBI compiled offline in Rust.</div></div>
-        <div class="stat-item"><div class="stat-num">100% Open</div><div class="stat-label">MIT-licensed Flutter + Rust codebase anyone can audit, fork, and build.</div></div>
+        <div class="stat-item"><div class="stat-num">0 Bytes</div><div class="stat-label">Sent off your phone. No accounts, no ads, and zero tracking.</div></div>
+        <div class="stat-item"><div class="stat-num">100% Offline</div><div class="stat-label">Read, search, check definitions, and scan pages with zero Wi-Fi.</div></div>
+        <div class="stat-item"><div class="stat-num">6 File Types</div><div class="stat-label">Open PDF, Word (DOCX &amp; DOC), EPUB, TXT, and MOBI files in one app.</div></div>
+        <div class="stat-item"><div class="stat-num">Yours to Keep</div><div class="stat-label">Open-source code you can inspect, change, and export your notes from anytime.</div></div>
       </div>
     </section>
 
     <section id="features" class="section">
       <div class="container">
         <div class="section-header">
-          <div class="section-kicker">Capabilities</div>
-          <h2>Engineered like a mechanical timepiece for your private library.</h2>
-          <p>Every subsystem — from pure-Rust binary parsing to zstd-compressed chapters and FTS5 full-text search — runs locally on your device silicon.</p>
+          <div class="section-kicker">Features</div>
+          <h2>Everything you need for comfortable reading.</h2>
+          <p>Vellum takes cramped documents and turns them into crisp, easy-to-read pages while keeping all your books and notes saved right on your device.</p>
         </div>
         <div class="format-strip" aria-label="Supported Document Formats">
-          <div class="format-pill">.PDF <span>Geometric Reflow &amp; OCR</span></div>
-          <div class="format-pill">.EPUB <span>EPUB 2 / 3 Reflow &amp; Export</span></div>
-          <div class="format-pill">.DOCX <span>OOXML + Footnotes &amp; Tables</span></div>
-          <div class="format-pill">.DOC <span>OLE2 Word 97–2003 &amp; RTF</span></div>
-          <div class="format-pill">.TXT <span>UTF-8 / UTF-16 / CP1252 Auto-Chapter</span></div>
-          <div class="format-pill">.MOBI <span>PalmDOC &amp; HUFF/CDIC (.mobi/.azw)</span></div>
+          <div class="format-pill">.PDF <span>Clean Text &amp; Scan Reader</span></div>
+          <div class="format-pill">.EPUB <span>E-Books &amp; Export</span></div>
+          <div class="format-pill">.DOCX <span>Modern Word Docs</span></div>
+          <div class="format-pill">.DOC <span>Older Word &amp; Rich Text</span></div>
+          <div class="format-pill">.TXT <span>Plain Text Files</span></div>
+          <div class="format-pill">.MOBI <span>Kindle-Format E-Books</span></div>
         </div>
         <div class="features-grid">
-          <article class="feature-card"><span class="feature-index">01 &middot; REFLOW ENGINE</span><h3>Reflow Studio &amp; Layouts</h3><p>Strip running headers and page numbers, dehyphenate line wraps offline, crop PDF margins interactively with live percentage guides, and switch profiles between Novel, Academic, Technical, or Auto Detect.</p></article>
-          <article class="feature-card"><span class="feature-index">02 &middot; TWO-FINGER PEEK</span><h3>X-Ray Source Peek</h3><p>Tap anywhere with two fingers to summon the original PDF page via OS-native renderers (Android PdfRenderer / iOS PDFKit), spotlighting the exact paragraph with Night Invert and zero PDFium bloat.</p></article>
-          <article class="feature-card"><span class="feature-index">03 &middot; TYPOGRAPHY &amp; THEMES</span><h3>10 Fonts &amp; Custom Hex Studio</h3><p>Includes Literata, Bitter, Noto Serif, Lora, Crimson Pro, EB Garamond, Inter, Atkinson Hyperlegible, OpenDyslexic, and JetBrains Mono — plus presets and live Background, Ink, and Accent hex customization.</p></article>
-          <article class="feature-card"><span class="feature-index">04 &middot; ON-DEVICE OCR</span><h3>Offline Scan Recovery</h3><p>Scanned PDFs trigger two-speed offline OCR automatically: Google ML Kit on Android (including Devanagari) and Apple Vision on iOS, turning image scans into searchable, highlightable reflow text.</p></article>
-          <article class="feature-card"><span class="feature-index">05 &middot; RESEARCH TOOLS</span><h3>Highlights, Notes &amp; Dictionary</h3><p>Five highlight swatches (Amber, Sage, Sky, Rose, Violet), Markdown notes grouped by per-book folders, instant SQLite FTS5 search across your whole library, and built-in offline dictionary lookups.</p></article>
-          <article class="feature-card"><span class="feature-index">06 &middot; ERGONOMICS &amp; EXPORT</span><h3>Page Curl, RTL &amp; Clean Export</h3><p>Choose Slide, Page Curl, Instant Turn, or Continuous Scroll; left-edge brightness drag; automatic RTL &amp; Indic script support; drag-reorder shelves; and export rebuilt EPUB 3 books or Markdown notes anytime.</p></article>
+          <article class="feature-card"><span class="feature-index">01 &middot; CLEAN LAYOUTS</span><h3>Fix Messy PDFs</h3><p>Automatically remove page numbers and repeated headers, join words split across lines, trim wide page margins, and switch styles for novels, study papers, or tech docs.</p></article>
+          <article class="feature-card"><span class="feature-index">02 &middot; TWO-FINGER PEEK</span><h3>Original Page Peek</h3><p>Tap anywhere with two fingers to see the exact original PDF page — helpful for diagrams, math formulas, or page numbers — with a night-friendly dark mode switch.</p></article>
+          <article class="feature-card"><span class="feature-index">03 &middot; LOOK &amp; FEEL</span><h3>10 Fonts &amp; Custom Colors</h3><p>Pick from 10 built-in fonts (including OpenDyslexic), switch between Paper, Sepia, Dark, or OLED modes, or set your own custom background, text, and accent colors.</p></article>
+          <article class="feature-card"><span class="feature-index">04 &middot; SCANNED PAGES</span><h3>Read Image Scans</h3><p>Opened a PDF made from photos or scans? Vellum automatically reads the text on your device so you can highlight, search, and resize it just like a normal e-book.</p></article>
+          <article class="feature-card"><span class="feature-index">05 &middot; STUDY TOOLS</span><h3>Highlights, Notes &amp; Dictionary</h3><p>Mark passages in 5 highlight colors, keep notes sorted in folders for each book, look up words with the built-in offline dictionary, and search across all your books instantly.</p></article>
+          <article class="feature-card"><span class="feature-index">06 &middot; COMFORT &amp; EXPORT</span><h3>Smooth Turns &amp; Easy Export</h3><p>Choose slide, realistic page curl, instant flip, or smooth scrolling; drag the left edge for brightness; read right-to-left languages; and export notes or EPUB books anytime.</p></article>
         </div>
       </div>
     </section>
@@ -245,21 +244,24 @@
     <section id="privacy" class="section">
       <div class="container manifest-panel">
         <div>
-          <div class="section-kicker">Air-Gapped Guarantee</div>
-          <h2>The app literally cannot talk to a server.</h2>
-          <p>Privacy isn’t a toggle in settings — it is enforced at compile time. Android builds explicitly strip <code>INTERNET</code> and <code>ACCESS_NETWORK_STATE</code> permissions from the final manifest. Even this website loads zero analytics scripts or external fonts.</p>
-          <p class="manifest-subnote">Verify any release APK yourself before installing using <code>aapt2</code>:</p>
+          <div class="section-kicker">Privacy First &middot; 100% Offline</div>
+          <h2>Built to work without the internet.</h2>
+          <p>Your reading habits, books, and thoughts belong to you. Vellum runs completely offline on both Android and iOS — there are no logins, no cloud uploads, and no background trackers (Android builds even leave out internet permission altogether).</p>
+          <p class="manifest-subnote">Whether you’re on a plane or offline on purpose, you still get the built-in offline dictionary plus full highlights and notes that you can export whenever you wish.</p>
         </div>
-        <div class="code-block">
-          <button class="copy-btn" type="button">Copy</button>
-<pre><code>&lt;!-- android/app/src/main/AndroidManifest.xml --&gt;
-&lt;uses-permission android:name="android.permission.INTERNET" tools:node="remove" /&gt;
-&lt;uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" tools:node="remove" /&gt;
-
-# Verify on any downloaded release APK:
-$ aapt2 dump permissions vellum-arm64-v8a.apk
-package: com.vellum.reader
-# Zero network permissions present.</code></pre>
+        <div class="privacy-card">
+          <div class="privacy-point">
+            <div class="privacy-point-title">Built-In Offline Dictionary</div>
+            <div class="privacy-point-desc">Long-press any word and tap Define to check meanings and related words straight on your phone — no Wi-Fi or mobile data required.</div>
+          </div>
+          <div class="privacy-point">
+            <div class="privacy-point-title">Highlights &amp; Notes You Own</div>
+            <div class="privacy-point-desc">Highlight in five colors, write notes organized cleanly by book, and save them anywhere — export your notes as readable Markdown files or export cleaned-up EPUB books whenever you like.</div>
+          </div>
+          <div class="privacy-point">
+            <div class="privacy-point-title">Nothing Leaves Your Device</div>
+            <div class="privacy-point-desc">No accounts, no ads, and no analytics. Your library stays stored locally in your phone’s storage under your control.</div>
+          </div>
         </div>
       </div>
     </section>
@@ -267,70 +269,64 @@ package: com.vellum.reader
     <section id="modify" class="section">
       <div class="container">
         <div class="section-header">
-          <div class="section-kicker">Open Source &middot; MIT License</div>
+          <div class="section-kicker">Open Source</div>
           <h2>Download the source. Make Vellum yours.</h2>
-          <p>No paywalls, no Google Play gatekeeping. Clone the repository, tweak themes, fonts, reflow heuristics, or reader gestures, and compile your own signed build in minutes.</p>
-          <div class="cta-row" style="margin-top:22px;">
-            <a class="btn btn-primary" href="https://github.com/VirajRaundal/vellum" target="_blank" rel="noopener">Browse GitHub Repository</a>
-          </div>
+          <p>Get the code, tweak themes, swap fonts, or adjust how pages look, and build your own custom copy of the app in minutes.</p>
         </div>
 
         <div class="guide-tabs" role="tablist">
-          <button class="guide-tab active" type="button" data-panel="panel-setup">01. Clone &amp; Prerequisites</button>
-          <button class="guide-tab" type="button" data-panel="panel-build">02. Android Build &amp; Install</button>
-          <button class="guide-tab" type="button" data-panel="panel-ios">03. iOS Build &amp; Install</button>
-          <button class="guide-tab" type="button" data-panel="panel-customize">04. Where to Modify</button>
+          <button class="guide-tab active" type="button" data-panel="panel-setup">01. Setup</button>
+          <button class="guide-tab" type="button" data-panel="panel-build">02. Android Build</button>
+          <button class="guide-tab" type="button" data-panel="panel-ios">03. iOS Build</button>
+          <button class="guide-tab" type="button" data-panel="panel-customize">04. Where to Edit</button>
         </div>
 
         <div id="panel-setup" class="guide-panel active">
-          <h3>Clone the repository &amp; install toolchains</h3>
-          <p>You will need <strong>Flutter (&ge; 3.27)</strong>, <strong>Rust (stable)</strong>, and either the <strong>Android SDK + NDK 28.2.13676358</strong> (for Android) or <strong>Xcode + CocoaPods</strong> on macOS (for iOS).</p>
+          <h3>Download the code &amp; check your setup</h3>
+          <p>You will need <strong>Flutter (&ge; 3.27)</strong>, <strong>Rust</strong>, and either <strong>Android Studio / SDK</strong> (for Android) or <strong>Xcode</strong> on a Mac (for iOS).</p>
           <div class="code-block"><button class="copy-btn" type="button">Copy</button>
 <pre><code>git clone https://github.com/VirajRaundal/vellum.git
 cd vellum
 
-# Run Rust &amp; Flutter test suites before building
+# Optional: run tests to make sure everything works
 cd rust &amp;&amp; cargo test --all-targets &amp;&amp; cd ..
 flutter pub get
 flutter analyze &amp;&amp; flutter test</code></pre></div>
         </div>
 
         <div id="panel-build" class="guide-panel">
-          <h3>Compile &amp; install on Android (USB or APK transfer)</h3>
-          <p>Cargokit automatically cross-compiles <code style="font-family:var(--mono);">vellum_core</code> for ARM64. Enable <strong>USB Debugging</strong> in Developer Options to install over USB, or copy the built APK to your phone and tap to install:</p>
+          <h3>Build &amp; install on Android (USB cable or file transfer)</h3>
+          <p>Turn on <strong>USB Debugging</strong> in your phone’s Developer Options to install over a cable, or copy the built APK file to your phone and tap to install:</p>
           <div class="code-block"><button class="copy-btn" type="button">Copy</button>
-<pre><code># One-time Rust ARM64 target setup
+<pre><code># One-time setup for modern Android phones
 rustup target add aarch64-linux-android
 
-# Build split ARM64 release APK
+# Build the Android app file (APK)
 flutter build apk --release --target-platform android-arm64 --split-per-abi
 
-# Prove zero network permissions in the compiled binary
-aapt2 dump permissions build/app/outputs/flutter-apk/app-arm64-v8a-release.apk
-
-# Install onto your phone over USB (-r upgrades in place without losing books)
+# Install onto your plugged-in phone (-r keeps your existing books safe)
 adb install -r build/app/outputs/flutter-apk/app-arm64-v8a-release.apk</code></pre></div>
         </div>
 
         <div id="panel-ios" class="guide-panel">
-          <h3>Build &amp; sideload on iPhone for free (no $99 Apple Developer account required)</h3>
-          <p>Use Xcode’s free Personal Team signing on macOS to compile <code style="font-family:var(--mono);">vellum_core</code> and deploy straight onto your iPhone over USB (enable <em>Developer Mode</em> in iOS Privacy &amp; Security):</p>
+          <h3>Build &amp; install on iPhone for free (no paid Apple account needed)</h3>
+          <p>Use your free Apple ID inside Xcode on a Mac to build Vellum and put it straight onto your iPhone over USB (turn on <em>Developer Mode</em> in iOS Privacy &amp; Security):</p>
           <div class="code-block"><button class="copy-btn" type="button">Copy</button>
 <pre><code>cd ios &amp;&amp; pod install &amp;&amp; cd ..
 open ios/Runner.xcworkspace
-# In Xcode: Runner target -&gt; Signing &amp; Capabilities -&gt; select your Apple ID Team
-# Change Bundle Identifier to something unique (e.g. com.yourname.vellum)
-# Select your plugged-in iPhone and press Run (Cmd+R)</code></pre></div>
+# In Xcode: Runner -&gt; Signing &amp; Capabilities -&gt; pick your Apple ID Team
+# Change Bundle Identifier to something unique (like com.yourname.vellum)
+# Pick your plugged-in iPhone and press Run (Cmd+R)</code></pre></div>
         </div>
 
         <div id="panel-customize" class="guide-panel">
-          <h3>Key files for customizing Vellum</h3>
-          <p>If you edit Rust FFI signatures annotated with <code style="font-family:var(--mono);">#[frb]</code>, regenerate bindings with <code style="font-family:var(--mono);">flutter_rust_bridge_codegen generate</code>.</p>
+          <h3>Helpful folders if you want to customize Vellum</h3>
+          <p>If you change a Rust function shared with Flutter (<code style="font-family:var(--mono);">#[frb]</code>), run <code style="font-family:var(--mono);">flutter_rust_bridge_codegen generate</code> to update the bridge.</p>
           <div class="mod-map">
-            <div class="mod-row"><code>lib/src/core/theme/reader_theme.dart</code><div>Add custom theme presets, default font palettes, or RTL fallback rules.</div></div>
-            <div class="mod-row"><code>assets/fonts/ &amp; pubspec.yaml</code><div>Drop your favorite <code>.ttf</code>/<code>.otf</code> fonts and register them cleanly.</div></div>
-            <div class="mod-row"><code>lib/src/features/reader/</code><div>Customize TextPainter pagination, tap zones, highlights, X-Ray Peek, and Curl physics.</div></div>
-            <div class="mod-row"><code>rust/src/ingest/ &amp; rust/src/pipeline/</code><div>Extend file format parsers or tune geometric PDF-to-reflow heuristics in Rust.</div></div>
+            <div class="mod-row"><code>lib/src/core/theme/reader_theme.dart</code><div>Edit color themes, default fonts, or right-to-left reading settings.</div></div>
+            <div class="mod-row"><code>assets/fonts/ &amp; pubspec.yaml</code><div>Drop in your favorite <code>.ttf</code> or <code>.otf</code> font files and register them here.</div></div>
+            <div class="mod-row"><code>lib/src/features/reader/</code><div>Change page layouts, tap areas, highlights, page curl animations, and Original Page Peek.</div></div>
+            <div class="mod-row"><code>rust/src/ingest/ &amp; rust/src/pipeline/</code><div>Edit how PDF, Word, EPUB, TXT, and MOBI files are opened and cleaned up.</div></div>
           </div>
         </div>
       </div>
@@ -340,17 +336,17 @@ open ios/Runner.xcworkspace
       <div class="container">
         <div class="download-box">
           <div>
-            <div class="section-kicker">Direct Release &middot; No Play Store</div>
+            <div class="section-kicker">Direct Download &middot; No App Store Needed</div>
             <h2>Install Vellum directly.</h2>
-            <p style="margin-bottom:24px;">Self-contained APK hosted directly on GitHub with zero store fees and zero store tracking.</p>
+            <p style="margin-bottom:24px;">Grab the Android app file straight from GitHub — no store account, no fees, and no tracking.</p>
             <div class="cta-row">
-              <a class="btn btn-primary" href="https://github.com/VirajRaundal/vellum/releases/latest/download/vellum-arm64-v8a.apk" target="_blank" rel="noopener">Download APK (ARM64)</a>
+              <a class="btn btn-primary" href="https://github.com/VirajRaundal/vellum/releases/latest/download/vellum-arm64-v8a.apk" target="_blank" rel="noopener">Download APK (Android)</a>
             </div>
           </div>
-          <ol class="step-list" aria-label="Android Sideload Guide">
-            <li><span class="step-num">1</span><div><strong>Download the APK</strong> onto your Android phone (ARM64 fits virtually every modern Android device).</div></li>
-            <li><span class="step-num">2</span><div><strong>Tap the file</strong> in your Downloads app and allow <em>Install unknown apps</em> once when prompted by Android.</div></li>
-            <li><span class="step-num">3</span><div><strong>Share any book into Vellum</strong> from Files or WhatsApp, or import via the Library button — completely offline.</div></li>
+          <ol class="step-list" aria-label="Android Install Guide">
+            <li><span class="step-num">1</span><div><strong>Download the APK file</strong> onto your Android phone (works on almost every modern Android device).</div></li>
+            <li><span class="step-num">2</span><div><strong>Tap the file</strong> in Downloads and allow <em>Install unknown apps</em> once when Android asks.</div></li>
+            <li><span class="step-num">3</span><div><strong>Share any book into Vellum</strong> from Files or WhatsApp, or tap <em>+ Import Book</em> inside your library.</div></li>
           </ol>
         </div>
       </div>
@@ -360,10 +356,10 @@ open ios/Runner.xcworkspace
       <div class="container">
         <div class="support-card">
           <div class="support-copy">
-            <div class="section-kicker">Voluntary Support &middot; MIT Open Source</div>
-            <h2>Free &amp; open source. Supported voluntarily.</h2>
-            <p>Vellum has no paywalls, no subscriptions, and no ads. If Vellum has improved your reading workflow, you can leave a voluntary one-time contribution.</p>
-            <p id="dodo-config-note" class="support-note" hidden>Configure your checkout URL in <code>index.html</code> (replace <code>pdt_REPLACE_WITH_YOUR_PRODUCT_ID</code>) to activate contributions.</p>
+            <div class="section-kicker">Optional Support</div>
+            <h2>Free for everyone. Supported by readers.</h2>
+            <p>Vellum has no paywalls, no subscriptions, and no ads. If Vellum has made reading nicer for you, you can leave a voluntary one-time tip.</p>
+            <p id="dodo-config-note" class="support-note" hidden>Configure your checkout URL in <code>index.html</code> (replace <code>pdt_REPLACE_WITH_YOUR_PRODUCT_ID</code>) to turn on contributions.</p>
           </div>
           <div class="support-actions">
             <a id="dodo-support-btn" class="btn btn-support" href="https://checkout.dodopayments.com/buy/pdt_REPLACE_WITH_YOUR_PRODUCT_ID" target="_blank" rel="noopener">Support Vellum</a>
@@ -375,11 +371,11 @@ open ios/Runner.xcworkspace
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <div><strong>VELLUM</strong> &middot; MIT Open Source &middot; Air-Gapped Reading Engine</div>
+      <div><strong>VELLUM</strong> &middot; Free &amp; Offline Book Reader</div>
       <div>
-        <a href="https://github.com/VirajRaundal/vellum" target="_blank" rel="noopener">Source Repository</a>
+        <a href="https://github.com/VirajRaundal/vellum" target="_blank" rel="noopener">Source Code</a>
         &nbsp;&middot;&nbsp;
-        <a href="https://github.com/VirajRaundal/vellum/blob/main/LICENSE" target="_blank" rel="noopener">MIT License</a>
+        <a href="https://github.com/VirajRaundal/vellum/blob/main/LICENSE" target="_blank" rel="noopener">License</a>
       </div>
     </div>
   </footer>
