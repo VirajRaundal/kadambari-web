@@ -4,7 +4,7 @@
 
   /** @type {Record<PreviewMode, string>} */
   const CAPTIONS = {
-    reader: 'Tap ( ••• ) at the bottom anytime to open Vellum’s controls and theme menu',
+    reader: 'Tap ( ••• ) at the bottom anytime to open Kadambari’s controls and theme menu',
     library: 'Library: organize books into shelves, track what you’re reading, and sort your collection',
     hud: 'Quick Controls: jump to chapters, search words, adjust reading view, or peek at the original page',
     typography: 'Appearance Menu: switch themes, pick from 10 fonts, and choose how pages turn',
@@ -13,7 +13,7 @@
 
   const root = document.documentElement;
   const themeBtn = document.getElementById('site-theme-toggle');
-  const viewport = document.getElementById('vellum-viewport');
+  const viewport = document.getElementById('kadambari-viewport');
   const readerBody = document.getElementById('v-reader-body');
   const controlsPill = document.getElementById('v-controls-pill');
   const caption = document.getElementById('preview-caption');
@@ -22,7 +22,7 @@
   /** @param {'light' | 'dark'} theme */
   function applySiteTheme(theme) {
     root.dataset.siteTheme = theme === 'dark' ? 'dark' : '';
-    localStorage.setItem('vellum-site-theme', theme);
+    localStorage.setItem('kadambari-site-theme', theme);
     if (themeBtn) themeBtn.textContent = theme === 'dark' ? 'Paper Mode' : 'Night Mode';
   }
 
@@ -33,12 +33,12 @@
     if (caption) caption.textContent = CAPTIONS[mode];
     const hudOpen = mode === 'hud' || mode === 'typography';
     if (controlsPill) controlsPill.textContent = hudOpen ? '✕' : '•••';
-    document.querySelectorAll('[data-vellum-mode]').forEach((el) => {
-      el.classList.toggle('active', el.getAttribute('data-vellum-mode') === mode);
+    document.querySelectorAll('[data-kadambari-mode]').forEach((el) => {
+      el.classList.toggle('active', el.getAttribute('data-kadambari-mode') === mode);
     });
   }
 
-  if (localStorage.getItem('vellum-site-theme') === 'dark') applySiteTheme('dark');
+  if (localStorage.getItem('kadambari-site-theme') === 'dark') applySiteTheme('dark');
 
   document.addEventListener('click', async (event) => {
     const target = event.target instanceof Element ? event.target : null;
@@ -49,9 +49,9 @@
       return;
     }
 
-    const modeBtn = target.closest('[data-vellum-mode]');
+    const modeBtn = target.closest('[data-kadambari-mode]');
     if (modeBtn) {
-      const next = /** @type {PreviewMode | null} */ (modeBtn.getAttribute('data-vellum-mode'));
+      const next = /** @type {PreviewMode | null} */ (modeBtn.getAttribute('data-kadambari-mode'));
       if (next && next in CAPTIONS) setMode(next);
       return;
     }

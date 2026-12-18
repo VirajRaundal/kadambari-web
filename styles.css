@@ -72,10 +72,10 @@ p { text-wrap: pretty; }
 /* Interactive Phone Frame */
 .showcase-wrap { display: flex; flex-direction: column; align-items: center; gap: 12px; width: 100%; }
 .phone-frame { width: min(296px, 100%); height: 568px; border-radius: 36px; padding: 10px; background: linear-gradient(155deg, #2B2A27, #141312); box-shadow: var(--shadow); border: 1px solid rgba(255,255,255,0.14); }
-.vellum-viewport { position: relative; width: 100%; height: 100%; border-radius: 26px; overflow: hidden; user-select: none; --v-bg: #171615; --v-surface: #242321; --v-fg: #F2EFE9; --v-muted: #9E978D; --v-accent: #E59E23; --v-accent-dim: rgba(229,158,35,0.18); --v-border: rgba(255,255,255,0.1); background: var(--v-bg); color: var(--v-fg); transition: background-color 200ms, color 200ms; }
-.vellum-viewport[data-vtheme="paper"] { --v-bg: #FAF9F6; --v-surface: #EFECE5; --v-fg: #1C1B18; --v-muted: #6C675E; --v-accent: #B45309; --v-accent-dim: rgba(180,83,9,0.14); --v-border: rgba(28,27,24,0.1); }
-.vellum-viewport[data-vtheme="sepia"] { --v-bg: #F4ECD8; --v-surface: #EAE0C8; --v-fg: #33291E; --v-muted: #7C6A55; --v-accent: #9A3412; --v-accent-dim: rgba(154,52,18,0.14); --v-border: rgba(51,41,30,0.12); }
-.vellum-viewport[data-vtheme="oled"] { --v-bg: #000; --v-surface: #141416; --v-fg: #D8D8DC; --v-muted: #808088; --v-accent: #F59E0B; --v-accent-dim: rgba(245,158,11,0.18); }
+.kadambari-viewport { position: relative; width: 100%; height: 100%; border-radius: 26px; overflow: hidden; user-select: none; --v-bg: #171615; --v-surface: #242321; --v-fg: #F2EFE9; --v-muted: #9E978D; --v-accent: #E59E23; --v-accent-dim: rgba(229,158,35,0.18); --v-border: rgba(255,255,255,0.1); background: var(--v-bg); color: var(--v-fg); transition: background-color 200ms, color 200ms; }
+.kadambari-viewport[data-vtheme="paper"] { --v-bg: #FAF9F6; --v-surface: #EFECE5; --v-fg: #1C1B18; --v-muted: #6C675E; --v-accent: #B45309; --v-accent-dim: rgba(180,83,9,0.14); --v-border: rgba(28,27,24,0.1); }
+.kadambari-viewport[data-vtheme="sepia"] { --v-bg: #F4ECD8; --v-surface: #EAE0C8; --v-fg: #33291E; --v-muted: #7C6A55; --v-accent: #9A3412; --v-accent-dim: rgba(154,52,18,0.14); --v-border: rgba(51,41,30,0.12); }
+.kadambari-viewport[data-vtheme="oled"] { --v-bg: #000; --v-surface: #141416; --v-fg: #D8D8DC; --v-muted: #808088; --v-accent: #F59E0B; --v-accent-dim: rgba(245,158,11,0.18); }
 
 .v-screen { position: absolute; inset: 0; display: flex; flex-direction: column; opacity: 0; pointer-events: none; transition: opacity 180ms; }
 [data-mode="library"] #v-screen-library,
@@ -234,8 +234,9 @@ p { text-wrap: pretty; }
 /* Mobile Breakpoint (below 768px) */
 @media (max-width: 767px) {
   .container { width: min(1160px, 100% - 32px); }
-  .brand { font-size: 1.18rem; }
-  .icon-pill { padding: 0 12px; font-size: 0.8rem; }
+  .brand { font-size: 1.02rem; letter-spacing: 0.04em; gap: 6px; }
+  .nav-actions { gap: 6px; }
+  .icon-pill { padding: 0 10px; font-size: 0.78rem; }
   .hero { padding: 24px 0 48px; }
   .hero-grid { gap: 32px; }
   .hero-copy { padding-top: 0; }
