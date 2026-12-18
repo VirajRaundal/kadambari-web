@@ -12,10 +12,7 @@
   };
 
   const root = document.documentElement;
-  const desktopThemeBtn = document.getElementById('site-theme-toggle');
-  const mobileThemeBtn = document.getElementById('mobile-theme-toggle');
-  const menuBtn = document.getElementById('mobile-menu-toggle');
-  const drawer = document.getElementById('mobile-drawer');
+  const themeBtn = document.getElementById('site-theme-toggle');
   const viewport = document.getElementById('vellum-viewport');
   const readerBody = document.getElementById('v-reader-body');
   const controlsPill = document.getElementById('v-controls-pill');
@@ -26,17 +23,7 @@
   function applySiteTheme(theme) {
     root.dataset.siteTheme = theme === 'dark' ? 'dark' : '';
     localStorage.setItem('vellum-site-theme', theme);
-    const nextLabel = theme === 'dark' ? 'Paper Mode' : 'Night Mode';
-    if (desktopThemeBtn) desktopThemeBtn.textContent = nextLabel;
-    if (mobileThemeBtn) mobileThemeBtn.textContent = nextLabel;
-  }
-
-  /** @param {boolean} open */
-  function setDrawerOpen(open) {
-    if (!drawer || !menuBtn) return;
-    drawer.hidden = !open;
-    menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
-    menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    if (themeBtn) themeBtn.textContent = theme === 'dark' ? 'Paper Mode' : 'Night Mode';
   }
 
   /** @param {PreviewMode} mode */
@@ -57,16 +44,7 @@
     const target = event.target instanceof Element ? event.target : null;
     if (!target) return;
 
-    if (target.closest('#mobile-menu-toggle')) {
-      setDrawerOpen(Boolean(drawer?.hidden));
-      return;
-    }
-
-    if (drawer && !drawer.hidden && target.closest('#mobile-drawer a')) {
-      setDrawerOpen(false);
-    }
-
-    if (target.closest('#site-theme-toggle, #mobile-theme-toggle')) {
+    if (target.closest('#site-theme-toggle')) {
       applySiteTheme(root.dataset.siteTheme === 'dark' ? 'light' : 'dark');
       return;
     }
