@@ -132,6 +132,12 @@ a {
   background: var(--accent-soft);
 }
 
+.icon-pill-accent {
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--hairline));
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+
 /* Hero Section */
 .hero {
   padding: 26px 0 44px;
@@ -1259,6 +1265,41 @@ a {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+}
+
+/* Voluntary Support Card */
+.support-card {
+  background: var(--card);
+  border: 1px solid color-mix(in srgb, var(--accent) 32%, var(--hairline));
+  border-radius: 22px;
+  padding: 40px 44px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+}
+
+.btn-support {
+  background: var(--accent);
+  color: #FFFFFF;
+  border: 1px solid var(--accent);
+}
+
+[data-site-theme="dark"] .btn-support {
+  color: #141210;
+}
+
+.btn-support:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.06);
+}
+
+.support-note {
+  margin: 14px 0 0 !important;
+  font-family: var(--mono);
+  font-size: 0.76rem;
+  color: var(--accent);
 }
 
 /* Footer */

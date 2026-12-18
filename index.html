@@ -22,8 +22,10 @@
         <a href="#privacy">Privacy Proof</a>
         <a href="#modify">Build &amp; Modify</a>
         <a href="#download">Download</a>
+        <a href="#support">Support</a>
       </nav>
       <div class="nav-actions">
+        <a class="icon-pill icon-pill-accent" href="#support">Support</a>
         <button id="site-theme-toggle" class="icon-pill" type="button">Night Mode</button>
         <a class="icon-pill" href="https://github.com/VirajRaundal/vellum" target="_blank" rel="noopener">GitHub</a>
       </div>
@@ -545,7 +547,7 @@ open ios/Runner.xcworkspace
     </section>
 
     <!-- Download Section -->
-    <section id="download" class="section" style="border-bottom:none;">
+    <section id="download" class="section">
       <div class="container">
         <div class="download-box">
           <div>
@@ -583,6 +585,41 @@ open ios/Runner.xcworkspace
               <div><strong>Share any book into Vellum</strong> from Files or WhatsApp, or import via the Library button — completely offline.</div>
             </li>
           </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- Voluntary Support / Dodo Payments -->
+    <section id="support" class="section" style="border-bottom:none;">
+      <div class="container">
+        <div class="support-card">
+          <div style="max-width:620px;">
+            <div class="section-kicker">Voluntary Patronage &middot; Dodo Payments</div>
+            <h2 style="font-family:var(--serif);font-size:2.1rem;line-height:1.15;margin:10px 0 12px;font-weight:500;">
+              Free &amp; open source. Supported voluntarily.
+            </h2>
+            <p style="color:var(--muted);margin:0;">
+              Vellum has no paywalls, no subscriptions, and no ads. If Vellum has improved your
+              reading workflow, you can leave a one-time contribution securely through Dodo Payments
+              hosted checkout.
+            </p>
+            <p id="dodo-config-note" class="support-note" hidden>
+              Configure your live Dodo Payments checkout URL in <code>index.html</code> (replace
+              <code>pdt_REPLACE_WITH_YOUR_PRODUCT_ID</code>) to activate payments.
+            </p>
+          </div>
+          <div class="support-actions">
+            <!-- Replace the href below with your Dodo Payments product checkout link -->
+            <a
+              id="dodo-support-btn"
+              class="btn btn-support"
+              href="https://checkout.dodopayments.com/buy/pdt_REPLACE_WITH_YOUR_PRODUCT_ID"
+              target="_blank"
+              rel="noopener"
+            >
+              Support via Dodo Payments
+            </a>
+          </div>
         </div>
       </div>
     </section>

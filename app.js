@@ -159,4 +159,14 @@
       }
     });
   });
+  // Guard unconfigured Dodo Payments placeholder so visitors never hit a dead link
+  const supportBtn = document.getElementById('dodo-support-btn');
+  const dodoNote = document.getElementById('dodo-config-note');
+  supportBtn?.addEventListener('click', (e) => {
+    const href = supportBtn.getAttribute('href') ?? '';
+    if (href.includes('REPLACE_WITH_YOUR_PRODUCT_ID')) {
+      e.preventDefault();
+      if (dodoNote) dodoNote.hidden = false;
+    }
+  });
 })();
