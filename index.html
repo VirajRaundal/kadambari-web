@@ -8,12 +8,14 @@
     name="description"
     content="A free, 100% offline reading app for PDF, Word, EPUB, TXT, and MOBI files. Read PDFs like comfortable e-books, look up words offline, export your highlights and notes anytime, and keep your library private."
   />
+  <link rel="icon" type="image/png" href="assets/favicon.png" />
+  <link rel="apple-touch-icon" href="assets/kadambari-mark.png" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
   <header class="site-header">
     <div class="container nav-inner">
-      <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true"></span>KADAMBARI</a>
+      <a class="brand" href="#top"><img class="brand-logo" src="assets/kadambari-mark.png" alt="" width="24" height="24" />KADAMBARI</a>
       <div class="nav-actions">
         <button id="site-theme-toggle" class="icon-pill" type="button">Night Mode</button>
         <a class="icon-pill" href="https://github.com/VirajRaundal/kadambari" target="_blank" rel="noopener">GitHub</a>
@@ -51,7 +53,7 @@
               <!-- Library -->
               <div id="v-screen-library" class="v-screen">
                 <div class="v-lib-appbar">
-                  <span class="v-lib-title">Kadambari</span>
+                  <span class="v-lib-title"><img class="v-lib-logo" src="assets/kadambari-mark.png" alt="" width="18" height="18" />Kadambari</span>
                   <div class="v-lib-icons" aria-hidden="true">
                     <svg class="v-icon-svg" viewBox="0 0 24 24"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><path d="M12 2a10 10 0 0 0-9.95 9.1 10 10 0 0 0 6.53 10.4A2 2 0 0 0 11 19.6v-1.1a2 2 0 0 1 2-2h2.2a4.8 4.8 0 0 0 4.8-4.8A9.7 9.7 0 0 0 12 2z"/></svg>
                     <svg class="v-icon-svg" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
@@ -312,6 +314,7 @@ open ios/Runner.xcworkspace
       <div class="container">
         <div class="download-box">
           <div>
+            <img class="download-logo" src="assets/kadambari-logo.png" alt="Kadambari" width="76" height="76" />
             <div class="section-kicker">Direct Download &middot; No App Store Needed</div>
             <h2>Install Kadambari directly.</h2>
             <p style="margin-bottom:24px;">Grab the Android app file straight from GitHub with no store account, no fees, and no tracking.</p>
@@ -346,7 +349,7 @@ open ios/Runner.xcworkspace
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <div><strong>KADAMBARI</strong> &middot; Free &amp; Offline Book Reader</div>
+      <div class="footer-brand"><img class="brand-logo" src="assets/kadambari-mark.png" alt="" width="24" height="24" /><span><strong>KADAMBARI</strong> &middot; Free &amp; Offline Book Reader</span></div>
       <div>
         <a href="https://github.com/VirajRaundal/kadambari" target="_blank" rel="noopener">Source Code</a>
         &nbsp;&middot;&nbsp;
