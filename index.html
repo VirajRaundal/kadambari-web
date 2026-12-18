@@ -13,10 +13,7 @@
 <body>
   <header class="site-header">
     <div class="container nav-inner">
-      <a class="brand" href="#top">
-        <span class="brand-mark" aria-hidden="true"></span>
-        VELLUM
-      </a>
+      <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true"></span>VELLUM</a>
       <nav class="nav-links" aria-label="Primary">
         <a href="#features">Features</a>
         <a href="#privacy">Privacy Proof</a>
@@ -33,7 +30,6 @@
   </header>
 
   <main id="top">
-    <!-- Hero -->
     <section class="hero">
       <div class="container hero-grid">
         <div class="hero-copy">
@@ -41,9 +37,7 @@
             <span class="eyebrow-dot" aria-hidden="true"></span>
             100% Offline &middot; Zero Internet Permission &middot; MIT Open Source
           </div>
-          <h1>
-            Reading, <em>unchained</em> from the cloud.
-          </h1>
+          <h1>Reading, <em>unchained</em> from the cloud.</h1>
           <p class="hero-lead">
             Vellum is a Rust &amp; Flutter reading sanctuary that transforms static PDFs,
             Word documents, EPUBs, TXT, and MOBI files into tactile, typeset prose on a
@@ -54,156 +48,78 @@
             <a class="btn btn-secondary" href="#modify">Build &amp; Modify Code</a>
           </div>
           <div class="hero-meta">
-            <span>Android 9+ (ARM64)</span>
-            <span>&middot;</span>
-            <span>iOS Source Build via Xcode</span>
-            <span>&middot;</span>
+            <span>Android 9+ (ARM64)</span><span>&middot;</span>
+            <span>iOS Source Build via Xcode</span><span>&middot;</span>
             <span>Free &amp; Auditable (MIT)</span>
-          </div>
-
-          <div id="supported-by" class="hero-supported" hidden aria-hidden="true" aria-label="Supported by">
-            <div class="supported-head">
-              <span class="supported-kicker">Supported by</span>
-              <button class="supported-cta" type="button" data-open-sponsor>
-                Sponsor a slot &nearr;
-              </button>
-            </div>
-            <div id="supported-slots-grid" class="supported-grid"></div>
           </div>
         </div>
 
-        <!-- Realistic Interactive Vellum Phone UI -->
         <div class="showcase-wrap">
           <div class="phone-frame" aria-label="Interactive Vellum App Preview">
-            <div id="vellum-viewport" class="vellum-viewport" data-vtheme="dark">
-
-              <!-- 1. Library Screen -->
+            <div id="vellum-viewport" class="vellum-viewport" data-mode="reader" data-vtheme="dark">
+              <!-- Library -->
               <div id="v-screen-library" class="v-screen">
                 <div class="v-lib-appbar">
                   <span class="v-lib-title">Vellum</span>
                   <div class="v-lib-icons" aria-hidden="true">
-                    <svg class="v-icon-svg" viewBox="0 0 24 24"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2a10 10 0 0 0-9.95 9.1 10 10 0 0 0 6.53 10.4A2 2 0 0 0 11 19.6v-1.1a2 2 0 0 1 2-2h2.2a4.8 4.8 0 0 0 4.8-4.8A9.7 9.7 0 0 0 12 2z"/></svg>
+                    <svg class="v-icon-svg" viewBox="0 0 24 24"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><path d="M12 2a10 10 0 0 0-9.95 9.1 10 10 0 0 0 6.53 10.4A2 2 0 0 0 11 19.6v-1.1a2 2 0 0 1 2-2h2.2a4.8 4.8 0 0 0 4.8-4.8A9.7 9.7 0 0 0 12 2z"/></svg>
                     <svg class="v-icon-svg" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
                     <svg class="v-icon-svg" viewBox="0 0 24 24"><path d="M4 6h16M7 12h10M10 18h4"/></svg>
                   </div>
                 </div>
-
-                <div class="v-shelves-hdr">
-                  <span>Shelves</span>
-                  <span class="v-accent-link">+ New Shelf</span>
-                </div>
+                <div class="v-shelves-hdr"><span>Shelves</span><span class="v-accent-link">+ New Shelf</span></div>
                 <div class="v-shelves-row">
                   <span class="v-shelf-pill selected">All Books <span class="v-shelf-count">14</span></span>
                   <span class="v-shelf-pill">Philosophy <span class="v-shelf-count">4</span></span>
                   <span class="v-shelf-pill">Fiction <span class="v-shelf-count">6</span></span>
                 </div>
-
-                <div class="v-sec-title">
-                  <span>Currently Reading</span>
-                  <span class="v-sec-badge">4</span>
-                </div>
-
+                <div class="v-sec-title"><span>Currently Reading</span><span class="v-sec-badge">4</span></div>
                 <div class="v-book-grid">
                   <div class="v-book-card">
-                    <div class="v-cover romeo">
-                      <div class="v-cover-title">Romeo &amp; Juliet</div>
-                      <div class="v-cover-author">William Shakespeare</div>
-                      <span class="v-pct-pill">55%</span>
-                    </div>
-                    <div class="v-card-meta">
-                      <div>
-                        <div class="v-card-name">Romeo &amp; Juliet</div>
-                        <div class="v-card-sub">Shakespeare</div>
-                      </div>
-                    </div>
+                    <div class="v-cover romeo"><div class="v-cover-title">Romeo &amp; Juliet</div><div class="v-cover-author">William Shakespeare</div><span class="v-pct-pill">55%</span></div>
+                    <div class="v-card-name">Romeo &amp; Juliet</div><div class="v-card-sub">Shakespeare</div>
                   </div>
-
                   <div class="v-book-card">
-                    <div class="v-cover meditations">
-                      <div class="v-cover-title">Meditations</div>
-                      <div class="v-cover-author">Marcus Aurelius</div>
-                      <span class="v-pct-pill">62%</span>
-                    </div>
-                    <div class="v-card-meta">
-                      <div>
-                        <div class="v-card-name">Meditations</div>
-                        <div class="v-card-sub">Marcus Aurelius</div>
-                      </div>
-                    </div>
+                    <div class="v-cover meditations"><div class="v-cover-title">Meditations</div><div class="v-cover-author">Marcus Aurelius</div><span class="v-pct-pill">62%</span></div>
+                    <div class="v-card-name">Meditations</div><div class="v-card-sub">Marcus Aurelius</div>
                   </div>
-
-                  <div class="v-book-card">
-                    <div class="v-cover odyssey">
-                      <div class="v-cover-title">The Odyssey</div>
-                      <div class="v-cover-author">Homer</div>
-                    </div>
-                  </div>
-
-                  <div class="v-book-card">
-                    <div class="v-cover leaves">
-                      <div class="v-cover-title">Leaves of Grass</div>
-                      <div class="v-cover-author">Walt Whitman</div>
-                    </div>
-                  </div>
+                  <div class="v-book-card"><div class="v-cover odyssey"><div class="v-cover-title">The Odyssey</div><div class="v-cover-author">Homer</div></div></div>
+                  <div class="v-book-card"><div class="v-cover leaves"><div class="v-cover-title">Leaves of Grass</div><div class="v-cover-author">Walt Whitman</div></div></div>
                 </div>
-
                 <div class="v-fab">+ Import Book</div>
-
                 <div class="v-bottom-nav">
-                  <div class="v-nav-tab active">
-                    <span class="v-nav-pill">Library</span>
-                  </div>
-                  <div class="v-nav-tab">
-                    <span class="v-nav-pill">Notes</span>
-                  </div>
+                  <div class="v-nav-tab active"><span class="v-nav-pill">Library</span></div>
+                  <div class="v-nav-tab"><span class="v-nav-pill">Notes</span></div>
                 </div>
               </div>
 
-              <!-- 2. Reader Screen (+ Interactive HUD & Typography Sheet) -->
-              <div id="v-screen-reader" class="v-screen active">
+              <!-- Reader + HUD + Typography -->
+              <div id="v-screen-reader" class="v-screen">
                 <div class="v-hud-top">
                   <div style="display:flex;align-items:center;gap:8px;">
-                    <span id="v-back-lib-btn" class="v-hud-icon" title="Back to Library">
-                      <svg class="v-icon-svg" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg>
-                    </span>
-                    <div>
-                      <div class="v-hud-title">Book IV &middot; Morning Counsel</div>
-                      <div class="v-hud-sub">Meditations</div>
-                    </div>
+                    <span class="v-hud-icon" data-vellum-mode="library" title="Back to Library"><svg class="v-icon-svg" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></span>
+                    <div><div class="v-hud-title">Book IV &middot; Morning Counsel</div><div class="v-hud-sub">Meditations</div></div>
                   </div>
                   <div class="v-hud-actions">
-                    <span class="v-hud-icon" title="Table of Contents"><svg class="v-icon-svg" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg></span>
+                    <span class="v-hud-icon" title="Contents"><svg class="v-icon-svg" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg></span>
                     <span class="v-hud-icon" title="Search"><svg class="v-icon-svg" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span>
-                    <span id="v-open-xray-btn" class="v-hud-icon" style="color:var(--v-accent);" title="X-Ray Source Peek">
+                    <span class="v-hud-icon" data-vellum-mode="xray" style="color:var(--v-accent);" title="X-Ray Source Peek">
                       <svg class="v-icon-svg" viewBox="0 0 24 24"><path d="m12 2 9 7-9 7-9-7 9-7z"/><path d="m3 14 9 7 9-7"/></svg>
                     </span>
                   </div>
                 </div>
 
                 <div id="v-reader-body" class="v-reader-body" data-vfont="serif">
-                  <p>
-                    Waste no more time arguing about what a good person should be. Be one.
-                    Confine yourself cleanly to the present moment, strip away unnecessary haste,
-                    and treat every hour with quiet attention.
-                  </p>
-                  <p>
-                    <span class="v-hl-amber">The mind adapts and converts to its own purposes any
-                    obstacle to our acting.</span> What stands in the way becomes the way itself.
-                  </p>
-                  <p>
-                    Look within: inside lies a fountain of clarity that never runs dry so long as
-                    you keep returning to it without distraction or noise.
-                  </p>
+                  <p>Waste no more time arguing about what a good person should be. Be one. Confine yourself cleanly to the present moment, strip away unnecessary haste, and treat every hour with quiet attention.</p>
+                  <p><span class="v-hl-amber">The mind adapts and converts to its own purposes any obstacle to our acting.</span> What stands in the way becomes the way itself.</p>
+                  <p>Look within: inside lies a fountain of clarity that never runs dry so long as you keep returning to it without distraction or noise.</p>
                 </div>
 
                 <div class="v-hud-bottom">
                   <div class="v-hud-slider-track"><div class="v-hud-slider-fill"></div></div>
                   <div class="v-hud-row">
-                    <div>
-                      <div class="v-hud-title">Chapter 4 of 12</div>
-                      <div class="v-hud-sub">55% read &middot; 14 min left</div>
-                    </div>
-                    <button id="v-open-typo-btn" class="v-aa-btn" type="button">T&#x1D40; Aa</button>
+                    <div><div class="v-hud-title">Chapter 4 of 12</div><div class="v-hud-sub">55% read &middot; 14 min left</div></div>
+                    <button class="v-aa-btn" type="button" data-vellum-mode="typography">T&#x1D40; Aa</button>
                   </div>
                 </div>
 
@@ -213,83 +129,57 @@
                   <span>29/52 &middot; 55%</span>
                 </div>
 
-                <!-- Thumb-Zone Typography Sheet -->
                 <div class="v-typo-sheet" aria-label="Typography controls">
                   <div class="v-sheet-handle"></div>
                   <div class="v-swatches">
-                    <button class="v-swatch" data-vtheme-pick="paper" style="background:#FAF9F6;color:#1C1B18;">Aa<br/>Paper</button>
-                    <button class="v-swatch" data-vtheme-pick="sepia" style="background:#F4ECD8;color:#33291E;">Aa<br/>Sepia</button>
-                    <button class="v-swatch active" data-vtheme-pick="dark" style="background:#171615;color:#F2EFE9;">Aa<br/>Dark</button>
-                    <button class="v-swatch" data-vtheme-pick="oled" style="background:#000000;color:#D8D8DC;">Aa<br/>OLED</button>
+                    <button class="v-swatch" type="button" data-vtheme-pick="paper" style="background:#FAF9F6;color:#1C1B18;">Aa<br/>Paper</button>
+                    <button class="v-swatch" type="button" data-vtheme-pick="sepia" style="background:#F4ECD8;color:#33291E;">Aa<br/>Sepia</button>
+                    <button class="v-swatch active" type="button" data-vtheme-pick="dark" style="background:#171615;color:#F2EFE9;">Aa<br/>Dark</button>
+                    <button class="v-swatch" type="button" data-vtheme-pick="oled" style="background:#000;color:#D8D8DC;">Aa<br/>OLED</button>
                   </div>
-
                   <div class="v-font-chips">
                     <button class="v-font-chip active" type="button" data-vfont-pick="serif">Literata</button>
                     <button class="v-font-chip" type="button" data-vfont-pick="sans">Inter</button>
                     <button class="v-font-chip" type="button" data-vfont-pick="mono">Mono</button>
                   </div>
-
                   <div class="v-slider-label"><span>Font Size</span><span>19 pt</span></div>
                   <div class="v-hud-slider-track"><div class="v-hud-slider-fill" style="width:48%;"></div></div>
-
                   <div class="v-slider-label"><span>Line Height</span><span>1.55x</span></div>
                   <div class="v-hud-slider-track"><div class="v-hud-slider-fill" style="width:42%;"></div></div>
-
                   <div class="v-seg-row">
-                    <div class="v-seg-item">Slide</div>
-                    <div class="v-seg-item active">Turn</div>
-                    <div class="v-seg-item">Instant</div>
-                    <div class="v-seg-item">Scroll</div>
+                    <div class="v-seg-item">Slide</div><div class="v-seg-item active">Turn</div><div class="v-seg-item">Instant</div><div class="v-seg-item">Scroll</div>
                   </div>
                 </div>
               </div>
 
-              <!-- 3. X-Ray Source Peek Screen -->
+              <!-- X-Ray Source Peek -->
               <div id="v-screen-xray" class="v-screen v-xray-screen">
                 <div class="v-xray-header">
                   <div style="display:flex;align-items:center;gap:10px;">
-                    <span id="v-close-xray-btn" class="v-hud-icon" title="Close X-Ray">&times;</span>
-                    <div>
-                      <div style="font-size:0.74rem;font-weight:700;">X-Ray Source Peek</div>
-                      <div style="font-size:0.6rem;color:#9C968D;">PDF Page 42 of 180</div>
-                    </div>
+                    <span class="v-hud-icon" data-vellum-mode="reader" title="Close X-Ray">&times;</span>
+                    <div><div style="font-size:0.74rem;font-weight:700;">X-Ray Source Peek</div><div style="font-size:0.6rem;color:#9C968D;">PDF Page 42 of 180</div></div>
                   </div>
                   <span id="v-xray-invert-btn" class="v-hud-icon" style="color:#F59E0B;" title="Toggle Night Invert">
                     <svg class="v-icon-svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
                   </span>
                 </div>
-
                 <div class="v-xray-page">
                   <div style="text-align:right;font-size:0.5rem;opacity:0.7;margin-bottom:6px;">Meditations &middot; Book IV</div>
-                  <p style="margin:0 0 6px;">
-                    Waste no more time arguing about what a good person should be. Be one. Confine
-                    yourself cleanly to the present moment and strip away unnecessary haste.
-                  </p>
-                  <div class="v-xray-spotlight">
-                    The mind adapts and converts to its own purposes any obstacle to our acting.
-                    What stands in the way becomes the way itself.
-                  </div>
-                  <p style="margin:6px 0 0;">
-                    Look within: inside lies a fountain of clarity that never runs dry so long as you
-                    keep returning to it without distraction.
-                  </p>
+                  <p style="margin:0 0 6px;">Waste no more time arguing about what a good person should be. Be one. Confine yourself cleanly to the present moment and strip away unnecessary haste.</p>
+                  <div class="v-xray-spotlight">The mind adapts and converts to its own purposes any obstacle to our acting. What stands in the way becomes the way itself.</div>
+                  <p style="margin:6px 0 0;">Look within: inside lies a fountain of clarity that never runs dry so long as you keep returning to it without distraction.</p>
                   <div style="text-align:center;margin-top:10px;opacity:0.65;">42</div>
                 </div>
-
                 <div class="v-xray-stepper">
                   <span class="v-xray-step-btn">&lsaquo; Prev Page</span>
                   <span style="font-size:0.65rem;font-weight:700;">42 / 180</span>
                   <span class="v-xray-step-btn">Next Page &rsaquo;</span>
                 </div>
               </div>
-
             </div>
           </div>
 
-          <div id="preview-caption" class="preview-caption">
-            Tap ( &bull;&bull;&bull; ) below the prose anytime to summon Vellum’s HUD &amp; Typography studio
-          </div>
-
+          <div id="preview-caption" class="preview-caption">Tap ( &bull;&bull;&bull; ) below the prose anytime to summon Vellum’s HUD &amp; Typography studio</div>
           <div class="showcase-controls" aria-label="Interactive preview modes">
             <button class="chip-btn active" type="button" data-vellum-mode="reader">Reader</button>
             <button class="chip-btn" type="button" data-vellum-mode="library">Library</button>
@@ -301,40 +191,22 @@
       </div>
     </section>
 
-    <!-- Privacy Metrics -->
     <section class="pledge-band">
       <div class="container pledge-grid">
-        <div class="stat-item">
-          <div class="stat-num">0 Bytes</div>
-          <div class="stat-label">Uploaded, synced, or tracked. No analytics or telemetry SDKs.</div>
-        </div>
-        <div class="stat-item">
-          <div class="stat-num">0 KB WebView</div>
-          <div class="stat-label">Rendered natively via TextPainter + CustomPainter 5-page LRU pool.</div>
-        </div>
-        <div class="stat-item">
-          <div class="stat-num">6 Formats</div>
-          <div class="stat-label">PDF, DOCX, DOC, EPUB, TXT, and MOBI compiled offline in Rust.</div>
-        </div>
-        <div class="stat-item">
-          <div class="stat-num">100% Open</div>
-          <div class="stat-label">MIT-licensed Flutter + Rust codebase anyone can audit, fork, and build.</div>
-        </div>
+        <div class="stat-item"><div class="stat-num">0 Bytes</div><div class="stat-label">Uploaded, synced, or tracked. No analytics or telemetry SDKs.</div></div>
+        <div class="stat-item"><div class="stat-num">0 KB WebView</div><div class="stat-label">Rendered natively via TextPainter + CustomPainter 5-page LRU pool.</div></div>
+        <div class="stat-item"><div class="stat-num">6 Formats</div><div class="stat-label">PDF, DOCX, DOC, EPUB, TXT, and MOBI compiled offline in Rust.</div></div>
+        <div class="stat-item"><div class="stat-num">100% Open</div><div class="stat-label">MIT-licensed Flutter + Rust codebase anyone can audit, fork, and build.</div></div>
       </div>
     </section>
 
-    <!-- Features -->
     <section id="features" class="section">
       <div class="container">
         <div class="section-header">
           <div class="section-kicker">Capabilities</div>
           <h2>Engineered like a mechanical timepiece for your private library.</h2>
-          <p>
-            Every subsystem — from pure-Rust binary parsing to zstd-compressed chapters and
-            FTS5 full-text search — runs locally on your device silicon.
-          </p>
+          <p>Every subsystem — from pure-Rust binary parsing to zstd-compressed chapters and FTS5 full-text search — runs locally on your device silicon.</p>
         </div>
-
         <div class="format-strip" aria-label="Supported Document Formats">
           <div class="format-pill">.PDF <span>Geometric Reflow &amp; OCR</span></div>
           <div class="format-pill">.EPUB <span>EPUB 2 / 3 Reflow &amp; Export</span></div>
@@ -343,90 +215,25 @@
           <div class="format-pill">.TXT <span>UTF-8 / UTF-16 / CP1252 Auto-Chapter</span></div>
           <div class="format-pill">.MOBI <span>PalmDOC &amp; HUFF/CDIC (.mobi/.azw)</span></div>
         </div>
-
         <div class="features-grid">
-          <article class="feature-card">
-            <span class="feature-index">01 &middot; REFLOW ENGINE</span>
-            <h3>Reflow Studio &amp; Layouts</h3>
-            <p>
-              Strip running headers and page numbers, dehyphenate line wraps offline, crop
-              PDF margins interactively with live percentage guides, and switch profiles between
-              Novel, Academic, Technical, or Auto Detect.
-            </p>
-          </article>
-
-          <article class="feature-card">
-            <span class="feature-index">02 &middot; TWO-FINGER PEEK</span>
-            <h3>X-Ray Source Peek</h3>
-            <p>
-              Tap anywhere with two fingers to summon the original PDF page via OS-native renderers
-              (Android PdfRenderer / iOS PDFKit), spotlighting the exact paragraph with Night Invert
-              and zero PDFium bloat.
-            </p>
-          </article>
-
-          <article class="feature-card">
-            <span class="feature-index">03 &middot; TYPOGRAPHY &amp; THEMES</span>
-            <h3>10 Fonts &amp; Custom Hex Studio</h3>
-            <p>
-              Includes Literata, Bitter, Noto Serif, Lora, Crimson Pro, EB Garamond, Inter,
-              Atkinson Hyperlegible, OpenDyslexic, and JetBrains Mono — plus presets and live
-              Background, Ink, and Accent hex customization.
-            </p>
-          </article>
-
-          <article class="feature-card">
-            <span class="feature-index">04 &middot; ON-DEVICE OCR</span>
-            <h3>Offline Scan Recovery</h3>
-            <p>
-              Scanned PDFs trigger two-speed offline OCR automatically: Google ML Kit on Android
-              (including Devanagari) and Apple Vision on iOS, turning image scans into searchable,
-              highlightable reflow text.
-            </p>
-          </article>
-
-          <article class="feature-card">
-            <span class="feature-index">05 &middot; RESEARCH TOOLS</span>
-            <h3>Highlights, Notes &amp; Dictionary</h3>
-            <p>
-              Five highlight swatches (Amber, Sage, Sky, Rose, Violet), Markdown notes grouped by
-              per-book folders, instant SQLite FTS5 search across your whole library, and built-in
-              offline dictionary lookups.
-            </p>
-          </article>
-
-          <article class="feature-card">
-            <span class="feature-index">06 &middot; ERGONOMICS &amp; EXPORT</span>
-            <h3>Page Curl, RTL &amp; Clean Export</h3>
-            <p>
-              Choose Slide, Page Curl, Instant Turn, or Continuous Scroll; left-edge brightness
-              drag; automatic RTL &amp; Indic script support; drag-reorder shelves; and export
-              rebuilt EPUB 3 books or Markdown notes anytime.
-            </p>
-          </article>
+          <article class="feature-card"><span class="feature-index">01 &middot; REFLOW ENGINE</span><h3>Reflow Studio &amp; Layouts</h3><p>Strip running headers and page numbers, dehyphenate line wraps offline, crop PDF margins interactively with live percentage guides, and switch profiles between Novel, Academic, Technical, or Auto Detect.</p></article>
+          <article class="feature-card"><span class="feature-index">02 &middot; TWO-FINGER PEEK</span><h3>X-Ray Source Peek</h3><p>Tap anywhere with two fingers to summon the original PDF page via OS-native renderers (Android PdfRenderer / iOS PDFKit), spotlighting the exact paragraph with Night Invert and zero PDFium bloat.</p></article>
+          <article class="feature-card"><span class="feature-index">03 &middot; TYPOGRAPHY &amp; THEMES</span><h3>10 Fonts &amp; Custom Hex Studio</h3><p>Includes Literata, Bitter, Noto Serif, Lora, Crimson Pro, EB Garamond, Inter, Atkinson Hyperlegible, OpenDyslexic, and JetBrains Mono — plus presets and live Background, Ink, and Accent hex customization.</p></article>
+          <article class="feature-card"><span class="feature-index">04 &middot; ON-DEVICE OCR</span><h3>Offline Scan Recovery</h3><p>Scanned PDFs trigger two-speed offline OCR automatically: Google ML Kit on Android (including Devanagari) and Apple Vision on iOS, turning image scans into searchable, highlightable reflow text.</p></article>
+          <article class="feature-card"><span class="feature-index">05 &middot; RESEARCH TOOLS</span><h3>Highlights, Notes &amp; Dictionary</h3><p>Five highlight swatches (Amber, Sage, Sky, Rose, Violet), Markdown notes grouped by per-book folders, instant SQLite FTS5 search across your whole library, and built-in offline dictionary lookups.</p></article>
+          <article class="feature-card"><span class="feature-index">06 &middot; ERGONOMICS &amp; EXPORT</span><h3>Page Curl, RTL &amp; Clean Export</h3><p>Choose Slide, Page Curl, Instant Turn, or Continuous Scroll; left-edge brightness drag; automatic RTL &amp; Indic script support; drag-reorder shelves; and export rebuilt EPUB 3 books or Markdown notes anytime.</p></article>
         </div>
       </div>
     </section>
 
-    <!-- Privacy Architecture -->
     <section id="privacy" class="section">
       <div class="container manifest-panel">
         <div>
           <div class="section-kicker">Air-Gapped Guarantee</div>
-          <h2 style="font-family:var(--serif);font-size:2.1rem;line-height:1.15;margin:10px 0 14px;font-weight:500;">
-            The app literally cannot talk to a server.
-          </h2>
-          <p style="color:var(--muted);margin:0 0 18px;">
-            Privacy isn’t a toggle in settings — it is enforced at compile time. Android builds
-            explicitly strip <code style="font-family:var(--mono);">INTERNET</code> and
-            <code style="font-family:var(--mono);">ACCESS_NETWORK_STATE</code> permissions from
-            the final manifest. Even this website loads zero analytics scripts or external fonts.
-          </p>
-          <p style="color:var(--muted);margin:0;font-size:0.9rem;">
-            Verify any release APK yourself before installing using <code style="font-family:var(--mono);">aapt2</code>:
-          </p>
+          <h2>The app literally cannot talk to a server.</h2>
+          <p style="margin-bottom:16px;">Privacy isn’t a toggle in settings — it is enforced at compile time. Android builds explicitly strip <code style="font-family:var(--mono);">INTERNET</code> and <code style="font-family:var(--mono);">ACCESS_NETWORK_STATE</code> permissions from the final manifest. Even this website loads zero analytics scripts or external fonts.</p>
+          <p style="font-size:0.9rem;">Verify any release APK yourself before installing using <code style="font-family:var(--mono);">aapt2</code>:</p>
         </div>
-
         <div class="code-block">
           <button class="copy-btn" type="button">Copy</button>
 <pre><code>&lt;!-- android/app/src/main/AndroidManifest.xml --&gt;
@@ -441,25 +248,14 @@ package: com.vellum.reader
       </div>
     </section>
 
-    <!-- Open Source Build & Modify Guide -->
     <section id="modify" class="section">
       <div class="container">
         <div class="section-header">
           <div class="section-kicker">Open Source &middot; MIT License</div>
           <h2>Download the source. Make Vellum yours.</h2>
-          <p>
-            No paywalls, no Google Play gatekeeping. Clone the repository, tweak themes, fonts,
-            reflow heuristics, or reader gestures, and compile your own signed build in minutes.
-          </p>
+          <p>No paywalls, no Google Play gatekeeping. Clone the repository, tweak themes, fonts, reflow heuristics, or reader gestures, and compile your own signed build in minutes.</p>
           <div class="cta-row" style="margin-top:22px;">
-            <a
-              class="btn btn-primary"
-              href="https://github.com/VirajRaundal/vellum"
-              target="_blank"
-              rel="noopener"
-            >
-              Browse GitHub Repository
-            </a>
+            <a class="btn btn-primary" href="https://github.com/VirajRaundal/vellum" target="_blank" rel="noopener">Browse GitHub Repository</a>
           </div>
         </div>
 
@@ -472,32 +268,21 @@ package: com.vellum.reader
 
         <div id="panel-setup" class="guide-panel active">
           <h3>Clone the repository &amp; install toolchains</h3>
-          <p>
-            You will need <strong>Flutter (&ge; 3.27)</strong>, <strong>Rust (stable)</strong>,
-            and either the <strong>Android SDK + NDK 28.2.13676358</strong> (for Android) or
-            <strong>Xcode + CocoaPods</strong> on macOS (for iOS).
-          </p>
-          <div class="code-block">
-            <button class="copy-btn" type="button">Copy</button>
+          <p>You will need <strong>Flutter (&ge; 3.27)</strong>, <strong>Rust (stable)</strong>, and either the <strong>Android SDK + NDK 28.2.13676358</strong> (for Android) or <strong>Xcode + CocoaPods</strong> on macOS (for iOS).</p>
+          <div class="code-block"><button class="copy-btn" type="button">Copy</button>
 <pre><code>git clone https://github.com/VirajRaundal/vellum.git
 cd vellum
 
 # Run Rust &amp; Flutter test suites before building
 cd rust &amp;&amp; cargo test --all-targets &amp;&amp; cd ..
 flutter pub get
-flutter analyze &amp;&amp; flutter test</code></pre>
-          </div>
+flutter analyze &amp;&amp; flutter test</code></pre></div>
         </div>
 
         <div id="panel-build" class="guide-panel">
           <h3>Compile &amp; install on Android (USB or APK transfer)</h3>
-          <p>
-            Cargokit automatically cross-compiles <code style="font-family:var(--mono);">vellum_core</code>
-            for ARM64. Enable <strong>USB Debugging</strong> in Developer Options to install over USB,
-            or copy the built APK to your phone and tap to install:
-          </p>
-          <div class="code-block">
-            <button class="copy-btn" type="button">Copy</button>
+          <p>Cargokit automatically cross-compiles <code style="font-family:var(--mono);">vellum_core</code> for ARM64. Enable <strong>USB Debugging</strong> in Developer Options to install over USB, or copy the built APK to your phone and tap to install:</p>
+          <div class="code-block"><button class="copy-btn" type="button">Copy</button>
 <pre><code># One-time Rust ARM64 target setup
 rustup target add aarch64-linux-android
 
@@ -508,126 +293,64 @@ flutter build apk --release --target-platform android-arm64 --split-per-abi
 aapt2 dump permissions build/app/outputs/flutter-apk/app-arm64-v8a-release.apk
 
 # Install onto your phone over USB (-r upgrades in place without losing books)
-adb install -r build/app/outputs/flutter-apk/app-arm64-v8a-release.apk</code></pre>
-          </div>
+adb install -r build/app/outputs/flutter-apk/app-arm64-v8a-release.apk</code></pre></div>
         </div>
 
         <div id="panel-ios" class="guide-panel">
           <h3>Build &amp; sideload on iPhone for free (no $99 Apple Developer account required)</h3>
-          <p>
-            Use Xcode’s free Personal Team signing on macOS to compile <code style="font-family:var(--mono);">vellum_core</code>
-            and deploy straight onto your iPhone over USB (enable <em>Developer Mode</em> in iOS Privacy &amp; Security):
-          </p>
-          <div class="code-block">
-            <button class="copy-btn" type="button">Copy</button>
+          <p>Use Xcode’s free Personal Team signing on macOS to compile <code style="font-family:var(--mono);">vellum_core</code> and deploy straight onto your iPhone over USB (enable <em>Developer Mode</em> in iOS Privacy &amp; Security):</p>
+          <div class="code-block"><button class="copy-btn" type="button">Copy</button>
 <pre><code>cd ios &amp;&amp; pod install &amp;&amp; cd ..
 open ios/Runner.xcworkspace
 # In Xcode: Runner target -&gt; Signing &amp; Capabilities -&gt; select your Apple ID Team
 # Change Bundle Identifier to something unique (e.g. com.yourname.vellum)
-# Select your plugged-in iPhone and press Run (Cmd+R)</code></pre>
-          </div>
+# Select your plugged-in iPhone and press Run (Cmd+R)</code></pre></div>
         </div>
 
         <div id="panel-customize" class="guide-panel">
           <h3>Key files for customizing Vellum</h3>
-          <p>
-            If you edit Rust FFI signatures annotated with <code style="font-family:var(--mono);">#[frb]</code>,
-            regenerate bindings with <code style="font-family:var(--mono);">flutter_rust_bridge_codegen generate</code>.
-          </p>
+          <p>If you edit Rust FFI signatures annotated with <code style="font-family:var(--mono);">#[frb]</code>, regenerate bindings with <code style="font-family:var(--mono);">flutter_rust_bridge_codegen generate</code>.</p>
           <div class="mod-map">
-            <div class="mod-row">
-              <code>lib/src/core/theme/reader_theme.dart</code>
-              <div>Add custom theme presets, default font palettes, or RTL fallback rules.</div>
-            </div>
-            <div class="mod-row">
-              <code>assets/fonts/ &amp; pubspec.yaml</code>
-              <div>Drop your favorite <code>.ttf</code>/<code>.otf</code> fonts and register them cleanly.</div>
-            </div>
-            <div class="mod-row">
-              <code>lib/src/features/reader/</code>
-              <div>Customize TextPainter pagination, tap zones, highlights, X-Ray Peek, and Curl physics.</div>
-            </div>
-            <div class="mod-row">
-              <code>rust/src/ingest/ &amp; rust/src/pipeline/</code>
-              <div>Extend file format parsers or tune geometric PDF-to-reflow heuristics in Rust.</div>
-            </div>
+            <div class="mod-row"><code>lib/src/core/theme/reader_theme.dart</code><div>Add custom theme presets, default font palettes, or RTL fallback rules.</div></div>
+            <div class="mod-row"><code>assets/fonts/ &amp; pubspec.yaml</code><div>Drop your favorite <code>.ttf</code>/<code>.otf</code> fonts and register them cleanly.</div></div>
+            <div class="mod-row"><code>lib/src/features/reader/</code><div>Customize TextPainter pagination, tap zones, highlights, X-Ray Peek, and Curl physics.</div></div>
+            <div class="mod-row"><code>rust/src/ingest/ &amp; rust/src/pipeline/</code><div>Extend file format parsers or tune geometric PDF-to-reflow heuristics in Rust.</div></div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Download Section -->
     <section id="download" class="section">
       <div class="container">
         <div class="download-box">
           <div>
             <div class="section-kicker">Direct Release &middot; No Play Store</div>
-            <h2 style="font-family:var(--serif);font-size:2.3rem;line-height:1.14;margin:10px 0 14px;font-weight:500;">
-              Install Vellum directly.
-            </h2>
-            <p style="color:var(--muted);margin:0 0 26px;">
-              Self-contained APK hosted directly on GitHub with zero store fees and zero store
-              tracking.
-            </p>
+            <h2>Install Vellum directly.</h2>
+            <p style="margin-bottom:24px;">Self-contained APK hosted directly on GitHub with zero store fees and zero store tracking.</p>
             <div class="cta-row">
-              <a
-                class="btn btn-primary"
-                href="https://github.com/VirajRaundal/vellum/releases/latest/download/vellum-arm64-v8a.apk"
-                target="_blank"
-                rel="noopener"
-              >
-                Download APK (ARM64)
-              </a>
+              <a class="btn btn-primary" href="https://github.com/VirajRaundal/vellum/releases/latest/download/vellum-arm64-v8a.apk" target="_blank" rel="noopener">Download APK (ARM64)</a>
             </div>
           </div>
-
           <ol class="step-list" aria-label="Android Sideload Guide">
-            <li>
-              <span class="step-num">1</span>
-              <div><strong>Download the APK</strong> onto your Android phone (ARM64 fits virtually every modern Android device).</div>
-            </li>
-            <li>
-              <span class="step-num">2</span>
-              <div><strong>Tap the file</strong> in your Downloads app and allow <em>Install unknown apps</em> once when prompted by Android.</div>
-            </li>
-            <li>
-              <span class="step-num">3</span>
-              <div><strong>Share any book into Vellum</strong> from Files or WhatsApp, or import via the Library button — completely offline.</div>
-            </li>
+            <li><span class="step-num">1</span><div><strong>Download the APK</strong> onto your Android phone (ARM64 fits virtually every modern Android device).</div></li>
+            <li><span class="step-num">2</span><div><strong>Tap the file</strong> in your Downloads app and allow <em>Install unknown apps</em> once when prompted by Android.</div></li>
+            <li><span class="step-num">3</span><div><strong>Share any book into Vellum</strong> from Files or WhatsApp, or import via the Library button — completely offline.</div></li>
           </ol>
         </div>
       </div>
     </section>
 
-    <!-- Voluntary Support -->
     <section id="support" class="section" style="border-bottom:none;">
       <div class="container">
         <div class="support-card">
           <div style="max-width:620px;">
             <div class="section-kicker">Voluntary Support &middot; MIT Open Source</div>
-            <h2 style="font-family:var(--serif);font-size:2.1rem;line-height:1.15;margin:10px 0 12px;font-weight:500;">
-              Free &amp; open source. Supported voluntarily.
-            </h2>
-            <p style="color:var(--muted);margin:0;">
-              Vellum has no paywalls, no subscriptions, and no ads. If Vellum has improved your
-              reading workflow, you can leave a voluntary one-time contribution.
-            </p>
-            <p id="dodo-config-note" class="support-note" hidden>
-              Configure your checkout URL in <code>index.html</code> (replace
-              <code>pdt_REPLACE_WITH_YOUR_PRODUCT_ID</code>) to activate contributions.
-            </p>
+            <h2>Free &amp; open source. Supported voluntarily.</h2>
+            <p>Vellum has no paywalls, no subscriptions, and no ads. If Vellum has improved your reading workflow, you can leave a voluntary one-time contribution.</p>
+            <p id="dodo-config-note" class="support-note" hidden>Configure your checkout URL in <code>index.html</code> (replace <code>pdt_REPLACE_WITH_YOUR_PRODUCT_ID</code>) to activate contributions.</p>
           </div>
           <div class="support-actions">
-            <!-- Replace the href below with your payment checkout link -->
-            <a
-              id="dodo-support-btn"
-              class="btn btn-support"
-              href="https://checkout.dodopayments.com/buy/pdt_REPLACE_WITH_YOUR_PRODUCT_ID"
-              target="_blank"
-              rel="noopener"
-            >
-              Support Vellum
-            </a>
+            <a id="dodo-support-btn" class="btn btn-support" href="https://checkout.dodopayments.com/buy/pdt_REPLACE_WITH_YOUR_PRODUCT_ID" target="_blank" rel="noopener">Support Vellum</a>
           </div>
         </div>
       </div>
@@ -644,147 +367,6 @@ open ios/Runner.xcworkspace
       </div>
     </div>
   </footer>
-
-  <!-- Sponsor a Slot Modal -->
-  <div id="sponsor-modal" class="modal-backdrop" hidden aria-hidden="true">
-    <div
-      class="sponsor-modal"
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="sponsor-modal-title"
-    >
-      <div class="sponsor-modal-scroll">
-        <div class="sponsor-modal-top">
-          <div class="sponsor-modal-icon" aria-hidden="true">
-            <svg class="v-icon-svg" viewBox="0 0 24 24"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg>
-          </div>
-          <button
-            id="sponsor-modal-close"
-            class="sponsor-close-btn"
-            type="button"
-            aria-label="Close sponsor dialog"
-          >
-            &times;
-          </button>
-        </div>
-
-        <h2 id="sponsor-modal-title" class="sponsor-title">Sponsor a slot</h2>
-        <p class="sponsor-desc">
-          Four slots on the Vellum home page: your logo, your name, a line about what it does and a
-          link — styled like the rest of the page. No tracking pixels, no pop-ups.
-        </p>
-        <p class="sponsor-subdesc">
-          Billed monthly &middot; cancel any time. Placed manually after review.
-        </p>
-
-        <div class="sponsor-tier-head">
-          <span>Homepage placement</span>
-          <span id="sponsor-price-label" class="sponsor-price">$149 / month</span>
-        </div>
-        <div class="sponsor-tier-sub">A card directly below Vellum’s privacy metrics, plus phone strip</div>
-
-        <div id="modal-slot-picker" class="slot-picker-row"></div>
-
-        <div class="sponsor-form-grid">
-          <div class="field-group">
-            <label for="sp-name">Name to show</label>
-            <input id="sp-name" type="text" maxlength="28" placeholder="Acme" />
-          </div>
-          <div class="field-group">
-            <label for="sp-link">Link</label>
-            <input id="sp-link" type="text" maxlength="120" placeholder="acme.com" />
-          </div>
-        </div>
-
-        <div class="field-group" style="margin-top:14px;">
-          <div class="field-label-row">
-            <label for="sp-tagline">What it does</label>
-            <span id="sp-tagline-count" class="char-counter">0 / 40</span>
-          </div>
-          <input
-            id="sp-tagline"
-            type="text"
-            maxlength="40"
-            placeholder="Invoices that send themselves"
-          />
-        </div>
-
-        <div class="field-group" style="margin-top:14px;">
-          <label>Logo</label>
-          <div class="logo-upload-row">
-            <div id="sp-logo-drop" class="logo-drop-box" aria-hidden="true">
-              <svg class="v-icon-svg" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
-            </div>
-            <div>
-              <input
-                id="sp-logo-input"
-                type="file"
-                accept="image/png,image/jpeg,image/webp,image/svg+xml"
-                hidden
-              />
-              <button id="sp-logo-btn" class="upload-logo-btn" type="button">Upload logo</button>
-              <div class="upload-hint">PNG, JPG, WebP or SVG &middot; a square logo looks best</div>
-            </div>
-          </div>
-        </div>
-
-        <div class="live-preview-box">
-          <div class="live-preview-hdr">
-            <span>Preview</span>
-            <span>Spot #<span id="preview-slot-num">1</span> &middot; updates as you type</span>
-          </div>
-
-          <div class="preview-sublabel">ON A COMPUTER</div>
-          <div class="preview-card-desktop">
-            <div id="preview-logo-desktop" class="preview-badge">Y</div>
-            <div style="min-width:0;">
-              <div id="preview-name-desktop" class="preview-name">Your app</div>
-              <div id="preview-tag-desktop" class="preview-tag">What it does, in a few words</div>
-            </div>
-          </div>
-
-          <div class="preview-sublabel" style="margin-top:12px;">ON A PHONE</div>
-          <div class="preview-card-phone">
-            <div id="preview-logo-phone" class="preview-badge small">Y</div>
-            <span id="preview-name-phone" class="preview-name-inline">Your app</span>
-            <span id="preview-tag-phone" class="preview-tag-inline">What it does, in a few words</span>
-          </div>
-          <div class="preview-footnote">
-            On phones, supporter badges share one clean strip across the screen.
-          </div>
-        </div>
-
-        <div class="sponsor-form-grid" style="margin-top:16px;">
-          <div class="field-group">
-            <label for="sp-owner">Your name</label>
-            <input id="sp-owner" type="text" maxlength="60" placeholder="Alex Morgan" />
-          </div>
-          <div class="field-group">
-            <label for="sp-email">Email (for the receipt)</label>
-            <input id="sp-email" type="email" maxlength="100" placeholder="alex@acme.com" />
-          </div>
-        </div>
-
-        <div class="field-group" style="margin-top:14px;">
-          <label for="sp-notes">Anything else (optional)</label>
-          <textarea
-            id="sp-notes"
-            rows="2"
-            maxlength="240"
-            placeholder="Questions, preferred start date"
-          ></textarea>
-        </div>
-      </div>
-
-      <div class="sponsor-modal-footer">
-        <p id="sponsor-form-status" class="sponsor-status" hidden></p>
-        <button id="sponsor-submit-btn" class="sponsor-pay-btn" type="button">
-          Continue to payment &mdash; $149/month
-        </button>
-      </div>
-    </div>
-  </div>
-
   <script src="app.js"></script>
 </body>
 </html>
