@@ -5,10 +5,10 @@
   /** @type {Record<PreviewMode, string>} */
   const CAPTIONS = {
     reader: 'Tap ( ••• ) at the bottom anytime to open Vellum’s controls and theme menu',
-    library: 'Library — organize books into shelves, track what you’re reading, and sort your collection',
-    hud: 'Quick Controls — jump to chapters, search words, adjust reading view, or peek at the original page',
-    typography: 'Appearance Menu — switch themes, pick from 10 fonts, and choose how pages turn',
-    xray: 'Original Page Peek — check the exact PDF page a paragraph came from, even in night mode',
+    library: 'Library: organize books into shelves, track what you’re reading, and sort your collection',
+    hud: 'Quick Controls: jump to chapters, search words, adjust reading view, or peek at the original page',
+    typography: 'Appearance Menu: switch themes, pick from 10 fonts, and choose how pages turn',
+    xray: 'Original Page Peek: check the exact PDF page a paragraph came from, even in night mode',
   };
 
   const root = document.documentElement;
