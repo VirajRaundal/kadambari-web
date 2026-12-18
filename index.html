@@ -23,10 +23,26 @@
       </nav>
       <div class="nav-actions">
         <a class="icon-pill icon-pill-accent" href="#support">Support</a>
-        <button id="site-theme-toggle" class="icon-pill" type="button">Night Mode</button>
-        <a class="icon-pill" href="https://github.com/VirajRaundal/vellum" target="_blank" rel="noopener">GitHub</a>
+        <button id="site-theme-toggle" class="icon-pill hide-mobile" type="button">Night Mode</button>
+        <a class="icon-pill hide-mobile" href="https://github.com/VirajRaundal/vellum" target="_blank" rel="noopener">GitHub</a>
+        <button id="mobile-menu-toggle" class="icon-pill nav-menu-btn" type="button" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Open menu">
+          <svg class="v-icon-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
       </div>
     </div>
+    <nav id="mobile-drawer" class="mobile-drawer" aria-label="Mobile Navigation" hidden>
+      <div class="container mobile-drawer-inner">
+        <a href="#features">Features</a>
+        <a href="#privacy">Privacy Proof</a>
+        <a href="#modify">Build &amp; Modify</a>
+        <a href="#download">Download</a>
+        <a href="#support">Support Vellum</a>
+        <div class="mobile-drawer-actions">
+          <button id="mobile-theme-toggle" class="icon-pill" type="button">Night Mode</button>
+          <a class="icon-pill" href="https://github.com/VirajRaundal/vellum" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </div>
+    </nav>
   </header>
 
   <main id="top">
@@ -231,8 +247,8 @@
         <div>
           <div class="section-kicker">Air-Gapped Guarantee</div>
           <h2>The app literally cannot talk to a server.</h2>
-          <p style="margin-bottom:16px;">Privacy isn’t a toggle in settings — it is enforced at compile time. Android builds explicitly strip <code style="font-family:var(--mono);">INTERNET</code> and <code style="font-family:var(--mono);">ACCESS_NETWORK_STATE</code> permissions from the final manifest. Even this website loads zero analytics scripts or external fonts.</p>
-          <p style="font-size:0.9rem;">Verify any release APK yourself before installing using <code style="font-family:var(--mono);">aapt2</code>:</p>
+          <p>Privacy isn’t a toggle in settings — it is enforced at compile time. Android builds explicitly strip <code>INTERNET</code> and <code>ACCESS_NETWORK_STATE</code> permissions from the final manifest. Even this website loads zero analytics scripts or external fonts.</p>
+          <p class="manifest-subnote">Verify any release APK yourself before installing using <code>aapt2</code>:</p>
         </div>
         <div class="code-block">
           <button class="copy-btn" type="button">Copy</button>
@@ -340,10 +356,10 @@ open ios/Runner.xcworkspace
       </div>
     </section>
 
-    <section id="support" class="section" style="border-bottom:none;">
+    <section id="support" class="section section-last">
       <div class="container">
         <div class="support-card">
-          <div style="max-width:620px;">
+          <div class="support-copy">
             <div class="section-kicker">Voluntary Support &middot; MIT Open Source</div>
             <h2>Free &amp; open source. Supported voluntarily.</h2>
             <p>Vellum has no paywalls, no subscriptions, and no ads. If Vellum has improved your reading workflow, you can leave a voluntary one-time contribution.</p>
