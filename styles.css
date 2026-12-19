@@ -148,7 +148,7 @@ p { text-wrap: pretty; }
   width: 100%;
   height: 100%;
   border-radius: 26px;
-  overflow: hidden;
+  overflow: clip;
   user-select: none;
   --v-bg: #171615;
   --v-surface: #242321;
@@ -261,7 +261,16 @@ p { text-wrap: pretty; }
 @keyframes slideNext { 0% { opacity: 0.25; transform: translateX(26px); } 100% { opacity: 1; transform: translateX(0); } }
 @keyframes slidePrev { 0% { opacity: 0.25; transform: translateX(-26px); } 100% { opacity: 1; transform: translateX(0); } }
 
+.v-page-measure {
+  position: absolute;
+  left: 19px;
+  right: 19px;
+  top: 12px;
+  visibility: hidden;
+  pointer-events: none;
+}
 .v-reader-body p { margin: 0 0 13px; font-size: var(--v-font-size); line-height: var(--v-line-height); }
+.v-reader-body p:last-child { margin-bottom: 0; }
 .v-hl-amber { background: rgba(245,158,11,0.25); border-radius: 3px; padding: 0 2px; }
 
 .v-reader-footer { height: 36px; padding: 0 16px 10px; display: flex; align-items: center; justify-content: space-between; font-size: 0.58rem; color: var(--v-muted); z-index: 4; }
