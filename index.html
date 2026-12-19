@@ -23,6 +23,11 @@
     </div>
   </header>
 
+  <button id="silk-ribbon" class="silk-ribbon" type="button" aria-label="Reading bookmark: jump back to top" title="Silk bookmark: tap to return to top">
+    <span class="ribbon-mark">K</span>
+    <span id="ribbon-pct" class="ribbon-pct">0%</span>
+  </button>
+
   <main id="top">
     <section class="hero">
       <div class="container hero-grid">
@@ -49,7 +54,7 @@
 
         <div class="showcase-wrap">
           <div class="phone-frame" aria-label="Interactive Kadambari App Preview">
-            <div id="kadambari-viewport" class="kadambari-viewport" data-mode="reader" data-vtheme="dark">
+            <div id="kadambari-viewport" class="kadambari-viewport" data-mode="reader" data-vtheme="dark" data-turnmode="turn">
               <!-- Library -->
               <div id="v-screen-library" class="v-screen">
                 <div class="v-lib-appbar">
@@ -62,22 +67,28 @@
                 </div>
                 <div class="v-shelves-hdr"><span>Shelves</span><span class="v-accent-link">+ New Shelf</span></div>
                 <div class="v-shelves-row">
-                  <span class="v-shelf-pill selected">All Books <span class="v-shelf-count">14</span></span>
-                  <span class="v-shelf-pill">Philosophy <span class="v-shelf-count">4</span></span>
-                  <span class="v-shelf-pill">Fiction <span class="v-shelf-count">6</span></span>
+                  <button class="v-shelf-pill selected" type="button" data-vshelf="all">All Books <span class="v-shelf-count">4</span></button>
+                  <button class="v-shelf-pill" type="button" data-vshelf="philosophy">Philosophy <span class="v-shelf-count">1</span></button>
+                  <button class="v-shelf-pill" type="button" data-vshelf="fiction">Classics <span class="v-shelf-count">3</span></button>
                 </div>
-                <div class="v-sec-title"><span>Currently Reading</span><span class="v-sec-badge">4</span></div>
+                <div class="v-sec-title"><span>Currently Reading</span><span id="v-sec-badge" class="v-sec-badge">4</span></div>
                 <div class="v-book-grid">
-                  <div class="v-book-card">
+                  <div class="v-book-card" data-book-cat="fiction">
                     <div class="v-cover romeo"><div class="v-cover-title">Romeo &amp; Juliet</div><div class="v-cover-author">William Shakespeare</div><span class="v-pct-pill">55%</span></div>
                     <div class="v-card-name">Romeo &amp; Juliet</div><div class="v-card-sub">Shakespeare</div>
                   </div>
-                  <div class="v-book-card">
+                  <div class="v-book-card" data-book-cat="philosophy">
                     <div class="v-cover meditations"><div class="v-cover-title">Meditations</div><div class="v-cover-author">Marcus Aurelius</div><span class="v-pct-pill">62%</span></div>
                     <div class="v-card-name">Meditations</div><div class="v-card-sub">Marcus Aurelius</div>
                   </div>
-                  <div class="v-book-card"><div class="v-cover odyssey"><div class="v-cover-title">The Odyssey</div><div class="v-cover-author">Homer</div></div></div>
-                  <div class="v-book-card"><div class="v-cover leaves"><div class="v-cover-title">Leaves of Grass</div><div class="v-cover-author">Walt Whitman</div></div></div>
+                  <div class="v-book-card" data-book-cat="fiction">
+                    <div class="v-cover odyssey"><div class="v-cover-title">The Odyssey</div><div class="v-cover-author">Homer</div></div>
+                    <div class="v-card-name">The Odyssey</div><div class="v-card-sub">Homer</div>
+                  </div>
+                  <div class="v-book-card" data-book-cat="fiction">
+                    <div class="v-cover leaves"><div class="v-cover-title">Leaves of Grass</div><div class="v-cover-author">Walt Whitman</div></div>
+                    <div class="v-card-name">Leaves of Grass</div><div class="v-card-sub">Walt Whitman</div>
+                  </div>
                 </div>
                 <div class="v-fab">+ Import Book</div>
                 <div class="v-bottom-nav">
@@ -86,7 +97,7 @@
                 </div>
               </div>
 
-              <!-- Reader + HUD + Typography -->
+              <!-- Reader + HUD + Dictionary + Typography -->
               <div id="v-screen-reader" class="v-screen">
                 <div class="v-hud-top">
                   <div style="display:flex;align-items:center;gap:8px;">
@@ -102,24 +113,40 @@
                   </div>
                 </div>
 
+                <div class="v-reader-hint">Tap sides to turn &middot; Tap dotted words</div>
+
                 <div id="v-reader-body" class="v-reader-body" data-vfont="serif">
-                  <p>Waste no more time arguing about what a good person should be. Be one. Confine yourself cleanly to the present moment, strip away unnecessary haste, and treat every hour with quiet attention.</p>
-                  <p><span class="v-hl-amber">The mind adapts and converts to its own purposes any obstacle to our acting.</span> What stands in the way becomes the way itself.</p>
-                  <p>Look within: inside lies a fountain of clarity that never runs dry so long as you keep returning to it without distraction or noise.</p>
+                  <div id="v-page-stage" class="v-page-stage">
+                    <p>Waste no more time arguing about what a good person should be. Be one. Confine yourself cleanly to the present moment, strip away unnecessary haste, and treat every hour with quiet attention.</p>
+                    <p><span class="v-hl-amber">The mind adapts and converts to its own purposes any <button class="v-dict-word" type="button" data-dict-word="obstacle">obstacle</button> to our acting.</span> What stands in the way becomes the way itself.</p>
+                    <p>Look within: inside lies a <button class="v-dict-word" type="button" data-dict-word="fountain">fountain</button> of clarity that never runs dry so long as you keep returning to it without distraction or noise.</p>
+                  </div>
+                </div>
+
+                <div id="v-dict-card" class="v-dict-card" aria-live="polite" hidden>
+                  <div class="v-dict-head">
+                    <div>
+                      <strong id="v-dict-term">obstacle</strong>
+                      <span id="v-dict-pos" class="v-dict-pos">noun &middot; /ˈäbstək(ə)l/</span>
+                    </div>
+                    <button id="v-dict-close" class="v-dict-close" type="button" aria-label="Close dictionary">&times;</button>
+                  </div>
+                  <p id="v-dict-def" class="v-dict-def">A thing that blocks one's way or slows progress, which patience can turn into a stepping stone.</p>
+                  <span class="v-dict-badge">Offline Dictionary &middot; 0 KB data used</span>
                 </div>
 
                 <div class="v-hud-bottom">
-                  <div class="v-hud-slider-track"><div class="v-hud-slider-fill"></div></div>
+                  <div class="v-hud-slider-track"><div id="v-hud-fill" class="v-hud-slider-fill"></div></div>
                   <div class="v-hud-row">
-                    <div><div class="v-hud-title">Chapter 4 of 12</div><div class="v-hud-sub">55% read &middot; 14 min left</div></div>
+                    <div><div class="v-hud-title">Chapter 4 of 12</div><div id="v-hud-sub" class="v-hud-sub">55% read &middot; 14 min left</div></div>
                     <button class="v-aa-btn" type="button" data-kadambari-mode="typography">T&#x1D40; Aa</button>
                   </div>
                 </div>
 
                 <div class="v-reader-footer">
-                  <span>14 min left in chapter</span>
+                  <span id="v-footer-left">14 min left in chapter</span>
                   <button id="v-controls-pill" class="v-controls-pill" type="button">&bull;&bull;&bull;</button>
-                  <span>29/52 &middot; 55%</span>
+                  <span id="v-footer-right">29/52 &middot; 55%</span>
                 </div>
 
                 <div class="v-typo-sheet" aria-label="Typography controls">
@@ -135,12 +162,15 @@
                     <button class="v-font-chip" type="button" data-vfont-pick="sans">Inter</button>
                     <button class="v-font-chip" type="button" data-vfont-pick="mono">Mono</button>
                   </div>
-                  <div class="v-slider-label"><span>Font Size</span><span>19 pt</span></div>
-                  <div class="v-hud-slider-track"><div class="v-hud-slider-fill" style="width:48%;"></div></div>
-                  <div class="v-slider-label"><span>Line Height</span><span>1.55x</span></div>
-                  <div class="v-hud-slider-track"><div class="v-hud-slider-fill" style="width:42%;"></div></div>
-                  <div class="v-seg-row">
-                    <div class="v-seg-item">Slide</div><div class="v-seg-item active">Turn</div><div class="v-seg-item">Instant</div><div class="v-seg-item">Scroll</div>
+                  <div class="v-slider-label"><span>Font Size</span><span id="v-size-val">19 pt</span></div>
+                  <input id="v-size-range" class="v-range" type="range" min="16" max="24" step="1" value="19" aria-label="Preview font size" />
+                  <div class="v-slider-label"><span>Line Height</span><span id="v-lh-val">1.55x</span></div>
+                  <input id="v-lh-range" class="v-range" type="range" min="1.3" max="1.85" step="0.05" value="1.55" aria-label="Preview line height" />
+                  <div class="v-seg-row" role="group" aria-label="Page turn animation style">
+                    <button class="v-seg-item" type="button" data-turn-pick="slide">Slide</button>
+                    <button class="v-seg-item active" type="button" data-turn-pick="turn">Turn</button>
+                    <button class="v-seg-item" type="button" data-turn-pick="instant">Instant</button>
+                    <button class="v-seg-item" type="button" data-turn-pick="scroll">Scroll</button>
                   </div>
                 </div>
               </div>
@@ -172,7 +202,7 @@
             </div>
           </div>
 
-          <div id="preview-caption" class="preview-caption">Tap ( &bull;&bull;&bull; ) at the bottom anytime to open Kadambari’s controls and theme menu</div>
+          <div id="preview-caption" class="preview-caption">Try turning pages inside the preview, tap a dotted word, or tap ( &bull;&bull;&bull; ) for controls</div>
           <div class="showcase-controls" aria-label="Interactive preview modes">
             <button class="chip-btn active" type="button" data-kadambari-mode="reader">Reader</button>
             <button class="chip-btn" type="button" data-kadambari-mode="library">Library</button>
@@ -186,46 +216,141 @@
 
     <section class="pledge-band">
       <div class="container pledge-grid">
-        <div class="stat-item"><div class="stat-num">0 Bytes</div><div class="stat-label">Sent off your phone. No accounts, no ads, and zero tracking.</div></div>
-        <div class="stat-item"><div class="stat-num">100% Offline</div><div class="stat-label">Read, search, check definitions, and save notes with zero Wi-Fi.</div></div>
-        <div class="stat-item"><div class="stat-num">6 File Types</div><div class="stat-label">Open PDF, Word (DOCX &amp; DOC), EPUB, TXT, and MOBI files in one app.</div></div>
-        <div class="stat-item"><div class="stat-num">Yours to Keep</div><div class="stat-label">Open-source code you can inspect, change, and export your notes from anytime.</div></div>
+        <div class="stat-item reveal"><div class="stat-num">0 Bytes</div><div class="stat-label">Sent off your phone. No accounts, no ads, and zero tracking.</div></div>
+        <div class="stat-item reveal"><div class="stat-num">100% Offline</div><div class="stat-label">Read, search, check definitions, and save notes with zero Wi-Fi.</div></div>
+        <div class="stat-item reveal"><div class="stat-num">6 File Types</div><div class="stat-label">Open PDF, Word (DOCX &amp; DOC), EPUB, TXT, and MOBI files in one app.</div></div>
+        <div class="stat-item reveal"><div class="stat-num">Yours to Keep</div><div class="stat-label">Open-source code you can inspect, change, and export your notes from anytime.</div></div>
       </div>
     </section>
+
+    <div class="chapter-rule" aria-hidden="true"><span>&#10087;</span></div>
 
     <section id="features" class="section">
       <div class="container">
-        <div class="section-header">
-          <div class="section-kicker">Features</div>
+        <div class="section-header reveal">
+          <div class="section-kicker">Chapter I &middot; Features</div>
           <h2>Everything you need for comfortable reading.</h2>
           <p>Kadambari takes cramped documents and turns them into crisp, easy-to-read pages while keeping all your books and notes saved right on your device.</p>
         </div>
-        <div class="format-strip" aria-label="Supported Document Formats">
-          <div class="format-pill">.PDF <span>Book-Style Reading View</span></div>
-          <div class="format-pill">.EPUB <span>E-Books &amp; Export</span></div>
-          <div class="format-pill">.DOCX <span>Modern Word Docs</span></div>
-          <div class="format-pill">.DOC <span>Older Word &amp; Rich Text</span></div>
-          <div class="format-pill">.TXT <span>Plain Text Files</span></div>
-          <div class="format-pill">.MOBI <span>Kindle-Format E-Books</span></div>
+
+        <div class="format-desk reveal">
+          <div class="format-strip" role="tablist" aria-label="Supported Document Formats">
+            <button class="format-pill active" type="button" role="tab" aria-selected="true" data-format="pdf">.PDF <span>Book-Style View</span></button>
+            <button class="format-pill" type="button" role="tab" aria-selected="false" data-format="epub">.EPUB <span>E-Books &amp; Export</span></button>
+            <button class="format-pill" type="button" role="tab" aria-selected="false" data-format="docx">.DOCX <span>Modern Word Docs</span></button>
+            <button class="format-pill" type="button" role="tab" aria-selected="false" data-format="doc">.DOC <span>Classic Word Files</span></button>
+            <button class="format-pill" type="button" role="tab" aria-selected="false" data-format="txt">.TXT <span>Plain Text Files</span></button>
+            <button class="format-pill" type="button" role="tab" aria-selected="false" data-format="mobi">.MOBI <span>Kindle-Style Books</span></button>
+          </div>
+          <div id="format-desk-note" class="desk-note" aria-live="polite">
+            <span class="desk-note-tag">On your reading desk &middot; .PDF</span>
+            <p><strong>Before:</strong> Tiny two-column pages you keep pinching to read. <strong>After:</strong> Clean, adjustable novel pages that fit your screen.</p>
+          </div>
         </div>
+
         <div class="features-grid">
-          <article class="feature-card"><span class="feature-index">01 &middot; BOOK VIEW</span><h3>Read PDFs Like E-Books</h3><p>Turn tight PDF pages into clean, screen-sized text without pinching or zooming. Pick styles made for novels, papers, or tech guides.</p></article>
-          <article class="feature-card"><span class="feature-index">02 &middot; TWO-FINGER PEEK</span><h3>Original Page Peek</h3><p>Tap with two fingers anytime to view the original PDF page behind the text, ideal for diagrams, formulas, and page numbers.</p></article>
-          <article class="feature-card"><span class="feature-index">03 &middot; LOOK &amp; FEEL</span><h3>10 Fonts &amp; Custom Colors</h3><p>Pick from 10 built-in fonts including OpenDyslexic, switch between Paper, Sepia, Dark, or OLED, or pick your own custom colors.</p></article>
-          <article class="feature-card"><span class="feature-index">04 &middot; OFFLINE DICTIONARY</span><h3>Instant Word Lookup</h3><p>Long-press any word to check definitions, pronunciations, examples, and related words, all built in without needing Wi-Fi.</p></article>
-          <article class="feature-card"><span class="feature-index">05 &middot; HIGHLIGHTS &amp; NOTES</span><h3>Bookmarks, Notes &amp; Search</h3><p>Highlight lines in 5 colors, keep notes in per-book folders, search your entire library in an instant, and export notes anytime.</p></article>
-          <article class="feature-card"><span class="feature-index">06 &middot; COMFORT &amp; SHELVES</span><h3>Smooth Turns &amp; Shelves</h3><p>Pick slide, page curl, instant flip, or vertical scroll. Group books onto custom shelves, read RTL languages, and export EPUBs.</p></article>
+          <article class="feature-card reveal">
+            <div class="feature-top">
+              <span class="feature-index">01 &middot; BOOK VIEW</span>
+              <svg class="feature-doodle" viewBox="0 0 32 32" aria-hidden="true">
+                <path d="M5 7h10c1 0 1 .8 1 1.5V25c-2.5-1.4-6.5-1.4-11 0V7z" />
+                <path d="M27 7H17c-1 0-1 .8-1 1.5V25c2.5-1.4 6.5-1.4 11 0V7z" />
+                <path class="doodle-accent" d="M8.5 12h4.5M8.5 15.5h4.5M19 12h4.5M19 15.5h3" />
+              </svg>
+            </div>
+            <h3>Read PDFs Like E-Books</h3>
+            <p>Turn tight PDF pages into clean, screen-sized text without pinching or zooming. Pick styles made for novels, papers, or tech guides.</p>
+          </article>
+
+          <article class="feature-card reveal">
+            <div class="feature-top">
+              <span class="feature-index">02 &middot; TWO-FINGER PEEK</span>
+              <svg class="feature-doodle" viewBox="0 0 32 32" aria-hidden="true">
+                <rect x="6" y="5" width="20" height="22" rx="3" />
+                <path class="doodle-accent" d="M10 12h12M10 16h8" />
+                <circle class="doodle-accent" cx="20" cy="20" r="4.5" />
+                <path class="doodle-accent" d="m23.5 23.5 3.5 3.5" />
+              </svg>
+            </div>
+            <h3>Original Page Peek</h3>
+            <p>Tap with two fingers anytime to view the original PDF page behind the text, ideal for diagrams, formulas, and page numbers.</p>
+          </article>
+
+          <article class="feature-card reveal">
+            <div class="feature-top">
+              <span class="feature-index">03 &middot; LOOK &amp; FEEL</span>
+              <svg class="feature-doodle" viewBox="0 0 32 32" aria-hidden="true">
+                <path d="M7 24c0-7 4-15 11-18l3 4c-4 3-7 9-7 14H7z" />
+                <circle class="doodle-accent" cx="22.5" cy="18.5" r="4.5" />
+                <circle class="doodle-accent" cx="22.5" cy="18.5" r="1.5" fill="currentColor" />
+              </svg>
+            </div>
+            <h3>10 Fonts &amp; Custom Colors</h3>
+            <p>Pick from 10 built-in fonts including OpenDyslexic, switch between Paper, Sepia, Dark, or OLED, or pick your own custom colors.</p>
+          </article>
+
+          <article class="feature-card reveal">
+            <div class="feature-top">
+              <span class="feature-index">04 &middot; OFFLINE DICTIONARY</span>
+              <svg class="feature-doodle" viewBox="0 0 32 32" aria-hidden="true">
+                <rect x="6" y="5" width="18" height="22" rx="2.5" />
+                <path class="doodle-accent" d="M18 5v9l-2.5-1.8L13 14V5" />
+                <path d="M10 19h10M10 22.5h7" />
+              </svg>
+            </div>
+            <h3>Instant Word Lookup</h3>
+            <p>Long-press any word to check definitions, pronunciations, examples, and related words, all built in without needing Wi-Fi.</p>
+          </article>
+
+          <article class="feature-card reveal">
+            <div class="feature-top">
+              <span class="feature-index">05 &middot; HIGHLIGHTS &amp; NOTES</span>
+              <svg class="feature-doodle" viewBox="0 0 32 32" aria-hidden="true">
+                <path class="doodle-accent" d="M7 23h15" stroke-width="3.2" />
+                <path d="M15.5 18.5 23 11l3 3-7.5 7.5-4 1 1-4z" />
+                <path d="M8 9h9M8 13h5" />
+              </svg>
+            </div>
+            <h3>Bookmarks, Notes &amp; Search</h3>
+            <p>Highlight lines in 5 colors, keep notes in per-book folders, search your entire library in an instant, and export notes anytime.</p>
+          </article>
+
+          <article class="feature-card reveal">
+            <div class="feature-top">
+              <span class="feature-index">06 &middot; COMFORT &amp; SHELVES</span>
+              <svg class="feature-doodle" viewBox="0 0 32 32" aria-hidden="true">
+                <rect x="6" y="9" width="5" height="17" rx="1" />
+                <rect x="12" y="6" width="6" height="20" rx="1" />
+                <path class="doodle-accent" d="M20 8l5.5 1.5-4 16.5-5.5-1.5z" />
+                <path d="M4 26.5h24" />
+              </svg>
+            </div>
+            <h3>Smooth Turns &amp; Shelves</h3>
+            <p>Pick slide, page curl, instant flip, or vertical scroll. Group books onto custom shelves, read RTL languages, and export EPUBs.</p>
+          </article>
         </div>
       </div>
     </section>
 
+    <div class="chapter-rule" aria-hidden="true"><span>&#10087;</span></div>
+
     <section id="privacy" class="section">
-      <div class="container manifest-panel">
+      <div class="container manifest-panel reveal">
         <div>
-          <div class="section-kicker">Privacy First &middot; 100% Offline</div>
+          <div class="section-kicker">Chapter II &middot; Privacy First</div>
           <h2>Built to work without the internet.</h2>
           <p>Your reading habits, books, and thoughts belong to you. Kadambari runs completely offline on both Android and iOS. There are no logins, no cloud uploads, and no background trackers (Android builds even leave out internet permission altogether).</p>
           <p class="manifest-subnote">Whether you’re on a plane or offline on purpose, you still get the built-in offline dictionary plus full highlights and notes that you can export whenever you wish.</p>
+          <div class="stamp-wrap">
+            <button id="privacy-stamp" class="ink-stamp" type="button" aria-label="Verified offline ink stamp">
+              <span class="stamp-ring">
+                <span class="stamp-top">0 BYTES SENT</span>
+                <span class="stamp-mid">OFFLINE</span>
+                <span class="stamp-bot">SEALED LOCAL</span>
+              </span>
+            </button>
+            <span id="stamp-reply" class="stamp-reply">Tap the wax-ink seal to check status</span>
+          </div>
         </div>
         <div class="privacy-card">
           <div class="privacy-point">
@@ -244,10 +369,12 @@
       </div>
     </section>
 
+    <div class="chapter-rule" aria-hidden="true"><span>&#10087;</span></div>
+
     <section id="modify" class="section">
       <div class="container">
-        <div class="section-header">
-          <div class="section-kicker">Open Source</div>
+        <div class="section-header reveal">
+          <div class="section-kicker">Chapter III &middot; Open Source</div>
           <h2>Download the source. Make Kadambari yours.</h2>
           <p>Get the code, tweak themes, swap fonts, or adjust how pages look, and build your own custom copy of the app in minutes.</p>
         </div>
@@ -310,9 +437,11 @@ open ios/Runner.xcworkspace
       </div>
     </section>
 
+    <div class="chapter-rule" aria-hidden="true"><span>&#10087;</span></div>
+
     <section id="download" class="section">
       <div class="container">
-        <div class="download-box">
+        <div class="download-box reveal">
           <div>
             <img class="download-logo" src="assets/kadambari-logo.png" alt="Kadambari" width="76" height="76" />
             <div class="section-kicker">Direct Download &middot; No App Store Needed</div>
@@ -333,7 +462,7 @@ open ios/Runner.xcworkspace
 
     <section id="support" class="section section-last">
       <div class="container">
-        <div class="support-card">
+        <div class="support-card reveal">
           <div class="support-copy">
             <div class="section-kicker">Optional Support</div>
             <h2>Free for everyone. Supported by readers.</h2>
@@ -350,11 +479,15 @@ open ios/Runner.xcworkspace
   <footer class="site-footer">
     <div class="container footer-inner">
       <div class="footer-brand"><img class="brand-logo" src="assets/kadambari-mark.png" alt="" width="24" height="24" /><span><strong>KADAMBARI</strong> &middot; Free &amp; Offline Book Reader</span></div>
+      <button id="ex-libris-btn" class="ex-libris-btn" type="button">Ex Libris &middot; Read a little note</button>
       <div>
         <a href="https://github.com/VirajRaundal/kadambari" target="_blank" rel="noopener">Source Code</a>
         &nbsp;&middot;&nbsp;
         <a href="https://github.com/VirajRaundal/kadambari/blob/main/LICENSE" target="_blank" rel="noopener">License</a>
       </div>
+    </div>
+    <div id="ex-libris-card" class="container ex-libris-card" aria-live="polite" hidden>
+      <p id="ex-libris-quote"></p>
     </div>
   </footer>
   <script src="app.js"></script>
