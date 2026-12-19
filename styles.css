@@ -197,7 +197,8 @@ p { text-wrap: pretty; }
 .v-cover.odyssey { background: linear-gradient(150deg, #1B4332, #081C15); color: #E9F5DB; }
 .v-cover.leaves { background: linear-gradient(150deg, #6B4F2A, #3A2A14); color: #FDF6E3; }
 .v-cover-title { font-size: 0.76rem; font-weight: 700; line-height: 1.15; }
-.v-cover-author { font-size: 0.55rem; opacity: 0.8; font-family: var(--sans); }
+.v-cover-title-sm { font-size: 0.62rem; line-height: 1.18; }
+.v-cover-author { font-size: 0.55rem; opacity: 0.8; font-family: var(--sans); padding-right: 28px; line-height: 1.2; }
 .v-pct-pill { position: absolute; bottom: 6px; right: 6px; padding: 1px 5px; border-radius: 6px; background: rgba(0,0,0,0.72); color: #FFF; font-size: 0.55rem; font-weight: 700; }
 .v-card-name { font-size: 0.65rem; font-weight: 700; line-height: 1.2; }
 .v-card-sub { font-size: 0.55rem; color: var(--v-muted); }
@@ -273,17 +274,50 @@ p { text-wrap: pretty; }
 .v-reader-body p:last-child { margin-bottom: 0; }
 .v-hl-amber { background: rgba(245,158,11,0.25); border-radius: 3px; padding: 0 2px; }
 
-.v-reader-footer { height: 36px; padding: 0 16px 10px; display: flex; align-items: center; justify-content: space-between; font-size: 0.58rem; color: var(--v-muted); z-index: 4; }
-.v-controls-pill { padding: 3px 11px; border-radius: 999px; background: var(--v-surface); border: 1px solid var(--v-border); color: var(--v-muted); font-size: 0.6rem; font-weight: 700; cursor: pointer; }
+.v-reader-footer {
+  height: 40px;
+  padding: 0 14px 10px;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.54rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--v-muted);
+  z-index: 4;
+}
+.v-footer-left { justify-self: start; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.v-footer-right { justify-self: end; white-space: nowrap; }
+.v-controls-pill {
+  width: 36px;
+  height: 22px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--v-surface) 88%, transparent);
+  border: 1px solid color-mix(in srgb, var(--v-fg) 22%, transparent);
+  color: var(--v-muted);
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1;
+  cursor: pointer;
+}
 [data-mode="hud"] .v-controls-pill, [data-mode="typography"] .v-controls-pill { border-color: var(--v-accent); color: var(--v-accent); }
 
 .v-hud-top, .v-hud-bottom { position: absolute; left: 12px; right: 12px; padding: 8px 11px; border-radius: 14px; background: color-mix(in srgb, var(--v-surface) 93%, transparent); backdrop-filter: blur(12px); border: 1px solid var(--v-border); z-index: 6; opacity: 0; pointer-events: none; transition: opacity 180ms, transform 180ms; }
-.v-hud-top { top: 20px; display: flex; align-items: center; justify-content: space-between; transform: translateY(-8px); }
+.v-hud-top { top: 20px; display: flex; align-items: center; justify-content: space-between; gap: 6px; transform: translateY(-8px); }
+.v-hud-top > div:first-child { min-width: 0; }
 .v-hud-bottom { bottom: 42px; transform: translateY(8px); }
 [data-mode="hud"] .v-hud-top, [data-mode="hud"] .v-hud-bottom, [data-mode="typography"] .v-hud-top, [data-mode="typography"] .v-hud-bottom { opacity: 1; transform: translateY(0); pointer-events: auto; }
-.v-hud-title { font-size: 0.66rem; font-weight: 700; line-height: 1.2; }
-.v-hud-sub { font-size: 0.55rem; color: var(--v-muted); }
-.v-hud-actions, .v-hud-row { display: flex; align-items: center; gap: 8px; justify-content: space-between; }
+.v-hud-meta { min-width: 0; flex: 1; }
+.v-hud-title { font-size: 0.64rem; font-weight: 700; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.v-hud-bottom .v-hud-title { white-space: normal; }
+.v-hud-sub { font-size: 0.54rem; color: var(--v-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.v-hud-actions, .v-hud-row { display: flex; align-items: center; gap: 8px; justify-content: space-between; flex-shrink: 0; }
+.v-hud-row { min-width: 0; }
 .v-hud-icon { cursor: pointer; display: inline-flex; padding: 3px; }
 .v-hud-slider-track { height: 3px; border-radius: 99px; background: var(--v-border); margin: 4px 0 9px; }
 .v-hud-slider-fill { width: 55%; height: 100%; border-radius: 99px; background: var(--v-accent); position: relative; transition: width 180ms; }

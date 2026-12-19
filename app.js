@@ -245,9 +245,12 @@
 
     const entry = pages[pageIndex];
     anchorWord = entry.startWord;
+    const totalWords = pages[pages.length - 1].endWord + 1;
+    const remainingWords = Math.max(0, totalWords - entry.startWord);
+    const minsLeft = Math.max(1, Math.round(remainingWords / 195));
     const pct = Math.round(((pageIndex + 1) / pages.length) * 100);
     pageStage.innerHTML = entry.html;
-    if (footerLeft) footerLeft.textContent = 'Autobiography';
+    if (footerLeft) footerLeft.textContent = `${minsLeft} min left in chapter`;
     if (footerRight) footerRight.textContent = `${pageIndex + 1}/${pages.length} · ${pct}%`;
     if (hudFill) hudFill.style.width = `${pct}%`;
     if (hudSub) hudSub.textContent = `Page ${pageIndex + 1} of ${pages.length} · ${pct}% read`;
