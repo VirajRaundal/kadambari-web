@@ -5,35 +5,11 @@
 
   /** @type {Record<PreviewMode, string>} */
   const CAPTIONS = {
-    reader: 'Try turning pages inside the preview, tap a dotted word, or tap ( ••• ) for controls',
+    reader: 'Tap either side of the page to flip, or tap ( ••• ) to customize everything',
     library: 'Library: filter your shelves, track what you’re reading, and tap any cover to jump right in',
     hud: 'Quick Controls: jump to chapters, search words, or peek at the original PDF page',
     typography: 'Appearance Menu: drag Font Size & Line Height live, or pick how pages turn',
     xray: 'Original Page Peek: check the exact PDF page a paragraph came from, even in night mode',
-  };
-
-  /** @type {Record<string, { pos: string; def: string }>} */
-  const DICTIONARY = {
-    obstacle: {
-      pos: 'noun · /ˈäbstək(ə)l/',
-      def: 'A thing that blocks one’s way or slows progress, which patience can turn into a stepping stone.',
-    },
-    fountain: {
-      pos: 'noun · /ˈfountən/',
-      def: 'A natural spring or endless source from which calm, fresh ideas keep flowing.',
-    },
-    kadambari: {
-      pos: 'noun · Marathi (कादंबरी)',
-      def: 'A novel or long, richly woven story meant to be savored slowly without distractions.',
-    },
-    sanctuary: {
-      pos: 'noun · /ˈsaNGk(t)SHəˌwerē/',
-      def: 'A quiet, peaceful refuge where your thoughts and books belong only to you.',
-    },
-    unhurried: {
-      pos: 'adj. · /ˌənˈhərēd/',
-      def: 'Moving at a gentle, relaxed pace with plenty of room to breathe.',
-    },
   };
 
   /** @type {Array<{ page: string; pct: string; left: string; width: string; paragraphs: string[] }>} */
@@ -45,8 +21,8 @@
       width: '55%',
       paragraphs: [
         'Waste no more time arguing about what a good person should be. Be one. Confine yourself cleanly to the present moment, strip away unnecessary haste, and treat every hour with quiet attention.',
-        '<span class="v-hl-amber">The mind adapts and converts to its own purposes any <button class="v-dict-word" type="button" data-dict-word="obstacle">obstacle</button> to our acting.</span> What stands in the way becomes the way itself.',
-        'Look within: inside lies a <button class="v-dict-word" type="button" data-dict-word="fountain">fountain</button> of clarity that never runs dry so long as you keep returning to it without distraction or noise.',
+        '<span class="v-hl-amber">The mind adapts and converts to its own purposes any obstacle to our acting.</span> What stands in the way becomes the way itself.',
+        'Look within: inside lies a fountain of clarity that never runs dry so long as you keep returning to it without distraction or noise.',
       ],
     },
     {
@@ -55,9 +31,9 @@
       left: '13 min left in chapter',
       width: '57%',
       paragraphs: [
-        'In Marathi, <button class="v-dict-word" type="button" data-dict-word="kadambari">Kadambari</button> means "novel": a place for stories that ask you to slow down rather than skim through.',
-        'Your reading space should feel like a quiet <button class="v-dict-word" type="button" data-dict-word="sanctuary">sanctuary</button>: warm paper margins, crisp ink, and zero pop-ups asking you to sign in.',
-        'Highlight a line that stays with you, check any tricky word offline, and turn the page when you are ready.',
+        'In Marathi, Kadambari means "novel": a home for stories that ask you to slow down rather than skim through.',
+        'Your reading space should feel like a quiet sanctuary: warm paper margins, crisp ink, and zero pop-ups asking you to sign in.',
+        'Highlight any line that stays with you, check unfamiliar words offline, and turn the page when you are ready.',
       ],
     },
     {
@@ -66,45 +42,11 @@
       left: '12 min left in chapter',
       width: '59%',
       paragraphs: [
-        'Good books reward an <button class="v-dict-word" type="button" data-dict-word="unhurried">unhurried</button> afternoon. Even a dense research PDF or long essay breathes easier once cramped columns give way to real margins.',
+        'Good books reward an unhurried afternoon. Even a dense research PDF or long essay breathes easier once cramped columns give way to real margins.',
         'And if a diagram or equation still needs its original shape, two fingers bring back the exact source page in an instant.',
       ],
     },
   ];
-
-  /** @type {Record<string, { title: string; before: string; after: string }>} */
-  const FORMAT_NOTES = {
-    pdf: {
-      title: 'On your reading desk · .PDF',
-      before: 'Tiny two-column pages you keep pinching to read.',
-      after: 'Clean, adjustable novel pages that fit your screen.',
-    },
-    epub: {
-      title: 'On your reading desk · .EPUB',
-      before: 'Scattered e-books across noisy reading apps.',
-      after: 'Crisp chapters with your own fonts, colors, and clean EPUB export.',
-    },
-    docx: {
-      title: 'On your reading desk · .DOCX',
-      before: 'Work reports or drafts trapped in an office viewer.',
-      after: 'Reflowed into comfortable book pages with bookmarks and highlights.',
-    },
-    doc: {
-      title: 'On your reading desk · .DOC',
-      before: 'Older Word essays that refuse to open nicely on phones.',
-      after: 'Converted locally on your phone into smooth, readable chapters.',
-    },
-    txt: {
-      title: 'On your reading desk · .TXT',
-      before: 'An endless wall of plain text with no breathing room.',
-      after: 'Comfortable margins, line spacing, and automatic reading progress.',
-    },
-    mobi: {
-      title: 'On your reading desk · .MOBI',
-      before: 'Kindle-style files stuck waiting for a dedicated device.',
-      after: 'Opened offline right alongside the rest of your personal shelves.',
-    },
-  };
 
   const STAMP_REPLIES = [
     'Still 0 bytes sent. Verified offline.',
@@ -125,7 +67,9 @@
   const ribbonPct = document.getElementById('ribbon-pct');
   const viewport = document.getElementById('kadambari-viewport');
   const readerBody = document.getElementById('v-reader-body');
+  const pageUnder = document.getElementById('v-page-under');
   const pageStage = document.getElementById('v-page-stage');
+  const curlCrease = document.getElementById('v-curl-crease');
   const footerLeft = document.getElementById('v-footer-left');
   const footerRight = document.getElementById('v-footer-right');
   const hudFill = document.getElementById('v-hud-fill');
@@ -133,11 +77,6 @@
   const controlsPill = document.getElementById('v-controls-pill');
   const caption = document.getElementById('preview-caption');
   const xrayScreen = document.getElementById('v-screen-xray');
-  const dictCard = document.getElementById('v-dict-card');
-  const dictTerm = document.getElementById('v-dict-term');
-  const dictPos = document.getElementById('v-dict-pos');
-  const dictDef = document.getElementById('v-dict-def');
-  const deskNote = document.getElementById('format-desk-note');
   const sizeRange = /** @type {HTMLInputElement | null} */ (document.getElementById('v-size-range'));
   const sizeVal = document.getElementById('v-size-val');
   const lhRange = /** @type {HTMLInputElement | null} */ (document.getElementById('v-lh-range'));
@@ -150,6 +89,8 @@
   let pageIndex = 0;
   let stampIndex = 0;
   let quoteIndex = -1;
+  /** @type {number | undefined} */
+  let turnTimer;
 
   /** @param {'light' | 'dark'} theme */
   function applySiteTheme(theme) {
@@ -165,7 +106,6 @@
     if (caption) caption.textContent = CAPTIONS[mode];
     const hudOpen = mode === 'hud' || mode === 'typography';
     if (controlsPill) controlsPill.textContent = hudOpen ? '✕' : '•••';
-    if (dictCard && mode !== 'reader') dictCard.hidden = true;
     document.querySelectorAll('[data-kadambari-mode]').forEach((el) => {
       el.classList.toggle('active', el.getAttribute('data-kadambari-mode') === mode);
     });
@@ -174,8 +114,14 @@
   /** @param {number} nextIndex @param {'next' | 'prev' | null} dir */
   function renderReaderPage(nextIndex, dir) {
     if (!pageStage || !viewport) return;
+    const prevHtml = pageStage.innerHTML;
     pageIndex = (nextIndex + READER_PAGES.length) % READER_PAGES.length;
     const turnMode = /** @type {TurnMode} */ (viewport.dataset.turnmode || 'turn');
+
+    clearTimeout(turnTimer);
+    pageUnder?.classList.remove('is-visible');
+    pageStage.classList.remove('anim-turn-next', 'anim-turn-prev', 'anim-slide-next', 'anim-slide-prev');
+    curlCrease?.classList.remove('anim-crease-next', 'anim-crease-prev');
 
     if (turnMode === 'scroll') {
       pageStage.innerHTML = READER_PAGES.map((p) => p.paragraphs.map((para) => `<p>${para}</p>`).join('')).join('');
@@ -191,21 +137,24 @@
     if (hudFill) hudFill.style.width = entry.width;
     if (hudSub) hudSub.textContent = entry.pct;
 
-    pageStage.classList.remove('anim-turn-next', 'anim-turn-prev', 'anim-slide-next', 'anim-slide-prev');
-    if (dir && turnMode !== 'instant') {
-      void pageStage.offsetWidth;
-      pageStage.classList.add(`anim-${turnMode}-${dir}`);
-    }
-  }
+    if (!dir || turnMode === 'instant') return;
 
-  /** @param {string} word */
-  function showDictionary(word) {
-    const entry = DICTIONARY[word.toLowerCase()];
-    if (!entry || !dictCard || !dictTerm || !dictPos || !dictDef) return;
-    dictTerm.textContent = word.toLowerCase();
-    dictPos.textContent = entry.pos;
-    dictDef.textContent = entry.def;
-    dictCard.hidden = false;
+    if (turnMode === 'turn' && pageUnder && curlCrease) {
+      pageUnder.innerHTML = prevHtml;
+      pageUnder.classList.add('is-visible');
+      void pageStage.offsetWidth;
+      pageStage.classList.add(`anim-turn-${dir}`);
+      curlCrease.classList.add(`anim-crease-${dir}`);
+      turnTimer = setTimeout(() => {
+        pageUnder.classList.remove('is-visible');
+        pageStage.classList.remove('anim-turn-next', 'anim-turn-prev');
+        curlCrease.classList.remove('anim-crease-next', 'anim-crease-prev');
+      }, 560);
+      return;
+    }
+
+    void pageStage.offsetWidth;
+    pageStage.classList.add(`anim-${turnMode}-${dir}`);
   }
 
   function updateRibbon() {
@@ -279,17 +228,6 @@
       return;
     }
 
-    const dictWord = target.closest('[data-dict-word]');
-    if (dictWord) {
-      showDictionary(dictWord.getAttribute('data-dict-word') || 'obstacle');
-      return;
-    }
-
-    if (target.closest('#v-dict-close') && dictCard) {
-      dictCard.hidden = true;
-      return;
-    }
-
     const modeBtn = target.closest('[data-kadambari-mode]');
     if (modeBtn) {
       const next = /** @type {PreviewMode | null} */ (modeBtn.getAttribute('data-kadambari-mode'));
@@ -304,10 +242,6 @@
     }
 
     if (target.closest('#v-reader-body') && viewport?.dataset.mode === 'reader') {
-      if (dictCard && !dictCard.hidden) {
-        dictCard.hidden = true;
-        return;
-      }
       if (viewport.dataset.turnmode === 'scroll') return;
       const rect = readerBody?.getBoundingClientRect();
       const clickEvent = /** @type {MouseEvent} */ (event);
@@ -356,20 +290,6 @@
       viewport.dataset.turnmode = turnMode;
       document.querySelectorAll('[data-turn-pick]').forEach((t) => t.classList.toggle('active', t === turnPick));
       renderReaderPage(pageIndex, null);
-      return;
-    }
-
-    const fmtBtn = target.closest('[data-format]');
-    if (fmtBtn && deskNote) {
-      const fmt = fmtBtn.getAttribute('data-format') ?? 'pdf';
-      const note = FORMAT_NOTES[fmt];
-      if (!note) return;
-      document.querySelectorAll('[data-format]').forEach((f) => {
-        const active = f === fmtBtn;
-        f.classList.toggle('active', active);
-        f.setAttribute('aria-selected', String(active));
-      });
-      deskNote.innerHTML = `<span class="desk-note-tag">${note.title}</span><p><strong>Before:</strong> ${note.before} <strong>After:</strong> ${note.after}</p>`;
       return;
     }
 

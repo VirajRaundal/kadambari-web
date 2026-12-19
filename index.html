@@ -113,26 +113,16 @@
                   </div>
                 </div>
 
-                <div class="v-reader-hint">Tap sides to turn &middot; Tap dotted words</div>
+                <div class="v-reader-hint">Tap sides to turn pages &middot; Tap (&bull;&bull;&bull;) below</div>
 
                 <div id="v-reader-body" class="v-reader-body" data-vfont="serif">
+                  <div id="v-page-under" class="v-page-under" aria-hidden="true"></div>
                   <div id="v-page-stage" class="v-page-stage">
                     <p>Waste no more time arguing about what a good person should be. Be one. Confine yourself cleanly to the present moment, strip away unnecessary haste, and treat every hour with quiet attention.</p>
-                    <p><span class="v-hl-amber">The mind adapts and converts to its own purposes any <button class="v-dict-word" type="button" data-dict-word="obstacle">obstacle</button> to our acting.</span> What stands in the way becomes the way itself.</p>
-                    <p>Look within: inside lies a <button class="v-dict-word" type="button" data-dict-word="fountain">fountain</button> of clarity that never runs dry so long as you keep returning to it without distraction or noise.</p>
+                    <p><span class="v-hl-amber">The mind adapts and converts to its own purposes any obstacle to our acting.</span> What stands in the way becomes the way itself.</p>
+                    <p>Look within: inside lies a fountain of clarity that never runs dry so long as you keep returning to it without distraction or noise.</p>
                   </div>
-                </div>
-
-                <div id="v-dict-card" class="v-dict-card" aria-live="polite" hidden>
-                  <div class="v-dict-head">
-                    <div>
-                      <strong id="v-dict-term">obstacle</strong>
-                      <span id="v-dict-pos" class="v-dict-pos">noun &middot; /ˈäbstək(ə)l/</span>
-                    </div>
-                    <button id="v-dict-close" class="v-dict-close" type="button" aria-label="Close dictionary">&times;</button>
-                  </div>
-                  <p id="v-dict-def" class="v-dict-def">A thing that blocks one's way or slows progress, which patience can turn into a stepping stone.</p>
-                  <span class="v-dict-badge">Offline Dictionary &middot; 0 KB data used</span>
+                  <div id="v-curl-crease" class="v-curl-crease" aria-hidden="true"></div>
                 </div>
 
                 <div class="v-hud-bottom">
@@ -202,7 +192,7 @@
             </div>
           </div>
 
-          <div id="preview-caption" class="preview-caption">Try turning pages inside the preview, tap a dotted word, or tap ( &bull;&bull;&bull; ) for controls</div>
+          <div id="preview-caption" class="preview-caption">Tap either side of the page to flip, or tap ( &bull;&bull;&bull; ) to customize everything</div>
           <div class="showcase-controls" aria-label="Interactive preview modes">
             <button class="chip-btn active" type="button" data-kadambari-mode="reader">Reader</button>
             <button class="chip-btn" type="button" data-kadambari-mode="library">Library</button>
@@ -233,19 +223,13 @@
           <p>Kadambari takes cramped documents and turns them into crisp, easy-to-read pages while keeping all your books and notes saved right on your device.</p>
         </div>
 
-        <div class="format-desk reveal">
-          <div class="format-strip" role="tablist" aria-label="Supported Document Formats">
-            <button class="format-pill active" type="button" role="tab" aria-selected="true" data-format="pdf">.PDF <span>Book-Style View</span></button>
-            <button class="format-pill" type="button" role="tab" aria-selected="false" data-format="epub">.EPUB <span>E-Books &amp; Export</span></button>
-            <button class="format-pill" type="button" role="tab" aria-selected="false" data-format="docx">.DOCX <span>Modern Word Docs</span></button>
-            <button class="format-pill" type="button" role="tab" aria-selected="false" data-format="doc">.DOC <span>Classic Word Files</span></button>
-            <button class="format-pill" type="button" role="tab" aria-selected="false" data-format="txt">.TXT <span>Plain Text Files</span></button>
-            <button class="format-pill" type="button" role="tab" aria-selected="false" data-format="mobi">.MOBI <span>Kindle-Style Books</span></button>
-          </div>
-          <div id="format-desk-note" class="desk-note" aria-live="polite">
-            <span class="desk-note-tag">On your reading desk &middot; .PDF</span>
-            <p><strong>Before:</strong> Tiny two-column pages you keep pinching to read. <strong>After:</strong> Clean, adjustable novel pages that fit your screen.</p>
-          </div>
+        <div class="format-strip reveal" aria-label="Supported Document Formats">
+          <div class="format-pill">.PDF <span>Book-Style Reading View</span></div>
+          <div class="format-pill">.EPUB <span>E-Books &amp; Export</span></div>
+          <div class="format-pill">.DOCX <span>Modern Word Docs</span></div>
+          <div class="format-pill">.DOC <span>Older Word &amp; Rich Text</span></div>
+          <div class="format-pill">.TXT <span>Plain Text Files</span></div>
+          <div class="format-pill">.MOBI <span>Kindle-Style E-Books</span></div>
         </div>
 
         <div class="features-grid">
