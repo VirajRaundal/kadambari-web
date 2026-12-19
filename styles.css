@@ -340,13 +340,16 @@ p { text-wrap: pretty; }
 .v-seg-item:last-child { border-right: none; }
 .v-seg-item.active { background: var(--v-accent-dim); color: var(--v-accent); }
 
+.v-icon-btn { background: none; border: none; color: inherit; font-size: 1.05rem; line-height: 1; padding: 4px; cursor: pointer; }
 .v-xray-screen { background: #0D0C0B; color: #F4F1EA; padding: 18px 14px 16px; justify-content: space-between; }
 .v-xray-header, .v-xray-stepper { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-.v-xray-page { background: #141312; border: 1px solid rgba(255,255,255,0.08); border-radius: 8px; padding: 13px 11px; font-family: 'Times New Roman', Georgia, serif; font-size: 0.55rem; line-height: 1.48; color: #9C968D; }
+.v-xray-page { background: #141312; border: 1px solid rgba(255,255,255,0.08); border-radius: 8px; padding: 13px 11px; font-family: 'Times New Roman', Georgia, serif; font-size: 0.55rem; line-height: 1.48; color: #9C968D; transition: background-color 180ms, color 180ms; }
 .v-xray-screen.daylight .v-xray-page { background: #FAF8F2; color: #5C574F; }
 .v-xray-spotlight { margin: 6px -4px; padding: 6px; border-radius: 5px; border: 1.5px solid #F59E0B; color: #FFF; background: rgba(245,158,11,0.08); }
 .v-xray-screen.daylight .v-xray-spotlight { color: #151412; background: rgba(180,83,9,0.1); }
-.v-xray-step-btn { padding: 6px 12px; border-radius: 999px; background: #2C2720; color: #E7DFD3; font-size: 0.62rem; font-weight: 700; }
+.v-xray-step-btn { border: none; padding: 6px 12px; border-radius: 999px; background: #2C2720; color: #E7DFD3; font-size: 0.62rem; font-weight: 700; cursor: pointer; transition: opacity 150ms, background-color 150ms; }
+.v-xray-step-btn:hover:not(:disabled) { background: #3D352B; }
+.v-xray-step-btn:disabled { opacity: 0.4; cursor: default; }
 
 .preview-caption { font-family: var(--mono); font-size: 0.78rem; line-height: 1.5; color: var(--muted); text-align: center; max-width: 390px; margin: 0 auto; }
 .showcase-controls { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; max-width: 480px; margin: 0 auto; }
