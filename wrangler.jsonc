@@ -1,6 +1,6 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "kadambari-web",
+  "name": "kadambari",
   "main": "src/worker.js",
   "compatibility_date": "2025-12-01",
   "assets": {
