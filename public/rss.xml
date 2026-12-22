@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Kadambari Blog</title>
+    <link>https://kadambari.xyz/blog</link>
+    <atom:link href="https://kadambari.xyz/rss.xml" rel="self" type="application/rss+xml" />
+    <description>Comparisons, engineering deep dives, and guides for Kadambari (kadambari.xyz) — an offline, under-20 MB Rust-powered PDF-to-reflow mobile book reader for Android and iOS.</description>
+    <language>en-us</language>
+    <lastBuildDate>Tue, 22 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <item>
+      <title>Offline Alternative to Adobe Liquid Mode (Android &amp; iOS)</title>
+      <link>https://kadambari.xyz/blog/offline-alternative-to-adobe-liquid-mode</link>
+      <guid isPermaLink="true">https://kadambari.xyz/blog/offline-alternative-to-adobe-liquid-mode</guid>
+      <category>Comparisons</category>
+      <pubDate>Tue, 22 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Compare Kadambari, Adobe Acrobat Liquid Mode, ReadEra, and KOReader for reflowing PDFs on mobile without cloud uploads, accounts, or bloated WebViews.</description>
+    </item>
+    <item>
+      <title>How to Read Two-Column Academic PDFs on a Phone</title>
+      <link>https://kadambari.xyz/blog/how-to-read-two-column-academic-pdfs-on-phone</link>
+      <guid isPermaLink="true">https://kadambari.xyz/blog/how-to-read-two-column-academic-pdfs-on-phone</guid>
+      <category>Guides</category>
+      <pubDate>Tue, 22 Dec 2026 00:00:00 +0000</pubDate>
+      <description>A practical offline workflow for reading arXiv papers, two-column journals, and dense textbooks on Android and iOS without pinching and zooming.</description>
+    </item>
+    <item>
+      <title>Cutting a Flutter + Rust App Under 20 MB</title>
+      <link>https://kadambari.xyz/blog/cutting-flutter-rust-app-from-100mb-to-under-20mb</link>
+      <guid isPermaLink="true">https://kadambari.xyz/blog/cutting-flutter-rust-app-from-100mb-to-under-20mb</guid>
+      <category>Engineering</category>
+      <pubDate>Tue, 22 Dec 2026 00:00:00 +0000</pubDate>
+      <description>How Kadambari (kadambari.xyz) cut binary and storage bloat by dropping PDFium and ML Kit OCR, removing regex and chrono, and building a zero-disk compressed dictionary.</description>
+    </item>
+  </channel>
+</rss>

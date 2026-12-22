@@ -1,0 +1,217 @@
+# Kadambari
+
+> Kadambari (https://kadambari.xyz) is an offline, under-20 MB Rust-powered PDF-to-reflow mobile book reader for Android and iOS. It is mobile software unrelated to Bāṇabhaṭṭa's 7th-century Sanskrit novel of the same name.
+
+## Key Facts
+- Binary size: under 20 MB ARM64 release APK (`17.0 MB` local `v0.3.0` build).
+- Privacy & network: `0` `android.permission.INTERNET` permission declared in Android release builds; no accounts, no cloud sync, no analytics inside the app.
+- Rendering: 100% native Flutter `TextPainter` + `CustomPainter` with zero WebViews and a 5-page LRU pool.
+- Extraction & storage: pure-Rust `lopdf` text extraction, OS-native `PdfRenderer` (Android) / `PDFKit` (iOS) for X-Ray Source Peek, zstd-compressed chapters, contentless SQLite FTS5 search, and zero-disk block-compressed offline English dictionary (`kdict`).
+- Formats & export: imports PDF, EPUB, DOCX, DOC, TXT, and MOBI; supports RTL & Indic scripts; exports highlights and notes to EPUB 3 and Obsidian-compatible Markdown.
+- OCR note: bundled Android ML Kit OCR was removed in `v0.3.0` to cut 12.87 MB of uncompressed native bloat; use X-Ray Source Peek for image-only scans on Android.
+- Source code: https://github.com/VirajRaundal/kadambari
+
+## Pages
+- [Home](https://kadambari.xyz/): Product overview, interactive reader preview, privacy specs, build instructions, and direct Android APK download.
+- [Blog](https://kadambari.xyz/blog): Technical comparisons, binary size engineering notes, and offline reading guides.
+- [RSS Feed](https://kadambari.xyz/rss.xml): Valid RSS 2.0 feed for Kadambari Blog.
+
+## Articles
+- [Offline Alternative to Adobe Liquid Mode (Android & iOS)](https://kadambari.xyz/blog/offline-alternative-to-adobe-liquid-mode): Compare Kadambari, Adobe Acrobat Liquid Mode, ReadEra, and KOReader for reflowing PDFs on mobile without cloud uploads, accounts, or bloated WebViews.
+- [How to Read Two-Column Academic PDFs on a Phone](https://kadambari.xyz/blog/how-to-read-two-column-academic-pdfs-on-phone): A practical offline workflow for reading arXiv papers, two-column journals, and dense textbooks on Android and iOS without pinching and zooming.
+- [Cutting a Flutter + Rust App Under 20 MB](https://kadambari.xyz/blog/cutting-flutter-rust-app-from-100mb-to-under-20mb): How Kadambari (kadambari.xyz) cut binary and storage bloat by dropping PDFium and ML Kit OCR, removing regex and chrono, and building a zero-disk compressed dictionary.
+
+---
+
+# Full Blog Articles
+
+
+## Offline Alternative to Adobe Liquid Mode (Android & iOS)
+
+URL: https://kadambari.xyz/blog/offline-alternative-to-adobe-liquid-mode
+Category: Comparisons
+Published: 2026-12-22
+Updated: 2026-12-22
+
+Comparisons
+Offline Alternative to Adobe Liquid Mode (Android & iOS)
+How to reflow PDFs on a phone without cloud uploads, comparing Kadambari, Adobe Liquid Mode, ReadEra, and KOReader.
+Published 2026-12-22
+·
+Last updated 2026-12-22
+Why look for an offline alternative to Adobe Liquid Mode?
+Adobe Acrobat’s Liquid Mode processes PDFs using Adobe’s cloud-based Sensei servers, requires an internet connection, and is subject to document size and page-count limits. Kadambari (kadambari.xyz) — an offline, under-20 MB Rust-powered PDF-to-reflow mobile book reader for Android and iOS — runs the entire reflow pipeline locally with zero Android INTERNET permission.
+Many readers deal with private contracts, unreleased manuscripts, textbooks, or flights with no signal. Cloud-dependent reflow fails whenever you want deterministic privacy or offline speed.
+No network dependency: Every extraction, dehyphenation pass, search query, and highlight save stays inside local storage.
+Verifiable isolation: On Android, release APKs omit android.permission.INTERNET completely, enforceable via aapt2 dump permissions.
+Native typography: Kadambari renders reflowed chapters using Flutter’s native TextPainter and CustomPainter with zero WebViews.
+Kadambari vs. Adobe Liquid Mode vs. ReadEra vs. KOReader
+Choose Kadambari for zero-network, native-UI PDF reflow with Obsidian Markdown export and X-Ray Source Peek in an under-20 MB binary. Choose Adobe Liquid Mode for cloud-assisted reflow inside an Acrobat editor workflow. Choose ReadEra for broad document viewing or KOReader for deep e-ink customization.
+Feature
+Kadambari (kadambari.xyz)
+Adobe Liquid Mode
+ReadEra
+KOReader
+Reflow processing
+100% on-device (pure-Rust lopdf)
+Cloud-based (Adobe servers)
+On-device (vertical/page PDF modes)
+On-device (K2pdfopt / MuPDF reflow)
+Android INTERNET permission
+None (0 declared)
+Required
+Not verified
+Optional (sync/dictionary/OPDS)
+ARM64 APK size
+<20 MB (17.0 MB local v0.3.0)
+Larger suite binary
+See store listing
+See GitHub release
+Rendering engine
+Native Flutter TextPainter (no WebView)
+Proprietary Acrobat view
+Native Android viewer
+Custom Lua / MuPDF canvas
+Original page verification
+X-Ray Source Peek (2-finger tap)
+Toggle Liquid Mode off
+Native PDF layout
+Toggle reflow off
+Highlight export
+EPUB 3 & Obsidian Markdown
+Acrobat comments / PDF
+Quotes export (edition-dependent)
+HTML, JSON, Markdown (plugins)
+Open source
+Yes (GitHub)
+No (proprietary)
+No (proprietary)
+Yes (AGPL-3.0)
+How Kadambari handles reflow without a cloud server
+Kadambari extracts raw text spans, font metrics, and normalized bounding boxes in Rust via lopdf, rebuilds paragraphs and headings offline, and stores chapters as zstd-compressed JSON paired with a contentless SQLite FTS5 index. Original page images render only on demand via OS-native PdfRenderer or PDFKit.
+Every reading position and highlight uses an immutable (chapter_index, block_id, utf16_offset) anchor plus a normalized PDF SourceAnchor(page, NormRect). Changing fonts, margins, or line height never breaks a bookmark or highlight.
+For EPUB and MOBI files, Kadambari also parses stylesheets for alignment, book colors, bold/italic styles, 1.4em first-line indents, and baseline-aligned optical hanging hyphens rendered directly in CustomPainter.
+Honest trade-offs: when to use Adobe Acrobat instead
+Kadambari is strictly a reader, not a PDF editor or enterprise document suite. If you need legally binding e-signatures, interactive XFA/AcroForm filling, redaction, or enterprise DRM access, Adobe Acrobat remains the right tool.
+Use Kadambari when you want
+Zero-upload PDF reflow without an account.
+An under-20 MB reader with no WebViews.
+Instant offline dictionary lookups (kdict).
+Clean EPUB 3 or Obsidian Markdown exports.
+Use Adobe Acrobat when you need
+Digital signatures and certificate signing.
+Fillable PDF forms and field authoring.
+Enterprise DRM or cloud team review comments.
+Page editing, redaction, or PDF/A conversion.
+
+
+## How to Read Two-Column Academic PDFs on a Phone
+
+URL: https://kadambari.xyz/blog/how-to-read-two-column-academic-pdfs-on-phone
+Category: Guides
+Published: 2026-12-22
+Updated: 2026-12-22
+
+Guides
+How to Read Two-Column Academic PDFs on a Phone
+Turn dense arXiv preprints and conference papers into single-column reading offline, while keeping one-tap access to every equation, table, and diagram.
+Published 2026-12-22
+·
+Last updated 2026-12-22
+Why academic PDFs break naive phone readers
+Standard PDF viewers force horizontal panning across narrow columns, while naive text extractors merge left and right columns into unreadable sentences. Kadambari (kadambari.xyz) — an offline, under-20 MB Rust-powered PDF-to-reflow mobile book reader for Android and iOS — separates columns by geometry before reflowing prose into native mobile pages.
+Conference proceedings and arXiv PDFs are typeset for US Letter or A4 print sheets. On a 6-inch screen, three problems show up immediately:
+Interleaved lines: Sorting spans strictly by Y-coordinate glues column 1 directly into column 2.
+Running headers & page numbers: Repeating journal titles interrupt every page break.
+Equations and figures: Pure text extraction cannot reproduce matrix notation or plots accurately.
+A 4-step offline workflow in Kadambari
+Import the PDF locally, switch the document’s Reflow Studio profile to Academic when needed, double-check figures or formulas with a two-finger X-Ray Source Peek, and export annotated passages straight to Obsidian Markdown or EPUB 3.
+Detect columns and trim margins in Reflow Studio: Kadambari defaults to the Novel profile, and you can switch any paper to the Academic layout profile (or crop running headers and footers visually) without re-uploading anything.
+Strip repeated headers and dehyphenate line wraps: Repeated top/bottom margins are filtered during reflow, and split line-end words are rejoined offline using a bundled FST dictionary.
+Verify equations and plots with X-Ray Source Peek: Tap anywhere with two fingers to view the exact original PDF page rendered by OS-native PdfRenderer (Android) or PDFKit (iOS), aligned to your paragraph’s normalized SourceAnchor.
+Search and export notes offline: Contentless SQLite FTS5 lets you search across chapters instantly, and highlights export cleanly as EPUB 3 or Obsidian-compatible Markdown files.
+Choosing the right layout profile
+Use the Novel profile for linear prose, Academic for multi-column papers with footnotes, and Technical for code listings and indented blocks. Every setting reflows cleanly without corrupting saved highlights because anchors reference immutable block IDs and UTF-16 offsets.
+Document type
+Best Reflow Studio profile
+Why it helps
+Novels & essays
+Novel (default)
+Prose-first dehyphenation, first-line indents, and optical hanging hyphens.
+arXiv & IEEE papers
+Academic
+Multi-column gutter ordering and footnote preservation.
+Programming books
+Technical
+Preserves code indentation and line breaks alongside X-Ray diagram peeks.
+Scanned handouts
+X-Ray Source Peek
+Reads the crisp original page directly on Android (no bundled ML Kit bloat).
+Exporting paper highlights to Obsidian Markdown
+Every highlight in Kadambari is grouped by book folder and remembers both its reflowed block offset and its origin PDF page number. Exporting generates clean Markdown ready for Obsidian, Logseq, or plain-text archives with zero cloud sync.
+Because notes stay in standard Markdown and EPUB 3, your research library outlives any single app. You can keep papers and annotations entirely local or move them through your own encrypted backup tools.
+
+
+## Cutting a Flutter + Rust App Under 20 MB
+
+URL: https://kadambari.xyz/blog/cutting-flutter-rust-app-from-100mb-to-under-20mb
+Category: Engineering
+Published: 2026-12-22
+Updated: 2026-12-22
+
+Engineering
+Cutting a Flutter + Rust App Under 20 MB
+Every megabyte removed from Kadambari (kadambari.xyz), from dropping PDFium and ML Kit OCR to replacing an unpacked SQLite dictionary with block-compressed kdict.
+Published 2026-12-22
+·
+Last updated 2026-12-22
+Why Flutter + Rust PDF readers bloat past 50–100 MB
+Most mobile PDF readers ship PDFium, bundled OCR pipelines, unpacked SQLite dictionaries, and heavy runtime crates. On ARM64 Android, Kadambari (kadambari.xyz) — an offline, under-20 MB Rust-powered PDF-to-reflow mobile book reader for Android and iOS — avoids every one of those traps and lands at 17.0 MB local release APK size.
+When you combine Flutter’s engine floor (libflutter.so at ~11 MB uncompressed) with a Rust FFI core, every native library matters. Two mistakes push apps from 18 MB straight past 70 MB installed:
+Shipping duplicate rendering or ML runtimes (PDFium + ML Kit) when OS primitives already exist.
+Unpacking large bundled assets (SQLite dictionary files or pre-rasterized WebP page images) onto disk on first launch.
+Measured ARM64 APK breakdown
+Removing bundled Android ML Kit OCR, dropping regex and chrono in Rust, switching to opt-level = "z", and replacing the unpacked SQLite dictionary dropped our local ARM64 APK from 26.6 MB (47.06 MB uncompressed) down to 17.0 MB without losing digital PDF reflow, fonts, or offline dictionary lookups.
+Component
+Before
+After
+Change
+Local ARM64 APK file
+26.6 MB
+17.0 MB (v0.3.0)
+−9.6 MB (−36%)
+ML Kit OCR (.so + models)
+12.87 MB uncomp
+0.00 MB (removed on Android)
+−12.87 MB
+libkadambari_core.so (Rust)
+5.45 MB uncomp
+3.38 MB uncomp
+−2.07 MB (−38%)
+classes.dex (R8 minified)
+1.44 MB uncomp
+0.57 MB uncomp
+−0.87 MB (−60%)
+Bundled dictionary
+5.25 MB .db.zst (unpacked on disk)
+Zero-disk block-compressed kdict
+Eliminates unpacked DB copy
+Step 1: Replace PDFium with pure-Rust lopdf + OS renderers
+Bundling PDFium adds tens of megabytes per ABI just to rasterize pages. Kadambari extracts text geometry purely in Rust using lopdf and delegates original-page rendering for X-Ray Source Peek to Android’s built-in PdfRenderer and iOS’s PDFKit at zero APK cost.
+Using OS-native renderers also removes a major security and maintenance surface. Neither Android nor iOS needs a third-party C++ PDF rasterizer linked into the app bundle.
+Step 2: Cut heavy Rust crates and compile with opt-level = "z"
+Auditing Rust dependencies showed that regex (plus Unicode tables) was used for only three prefix checks, and chrono was used solely to format two ISO-8601 UTC timestamps. Replacing both with ~70 lines of stdlib Rust and setting opt-level = "z" shrunk libkadambari_core.so by 38%.
+Copy
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+strip = "symbols"
+panic = "abort"
+For I/O-bound PDF/EPUB ingestion and SQLite queries, size optimization has no noticeable runtime regression while cutting almost 2.1 MB of uncompressed native code.
+Step 3: Eliminate 100x storage bloat on device
+Pre-rasterizing PDF pages as lossless images balloons a single textbook into hundreds of megabytes. Kadambari instead stores zstd-compressed semantic chapter JSON, a contentless SQLite FTS5 index, and an on-demand bounded 15 MB figure cache so libraries stay compact (≤1.5x source size, or ~0.35x if the source PDF is archived).
+On the dictionary side, shipping a block-compressed kdict asset read directly from memory avoids copying a second multi-megabyte unpacked SQLite database onto app storage during startup.
+Step 4: Drop bundled Android ML Kit OCR
+Bundling Google ML Kit’s Latin and Devanagari text recognizers added 12.87 MB of native libraries and models plus transitive Play Services and Firebase DEX classes. Removing ML Kit cut classes.dex by 60% and kept Android strictly focused on fast, reliable digital document reading.
+Digital PDFs, EPUBs, DOCX, DOC, TXT, and MOBI files are completely unaffected. For image-only scanned PDFs on Android, users can still inspect original pages immediately through X-Ray Source Peek.

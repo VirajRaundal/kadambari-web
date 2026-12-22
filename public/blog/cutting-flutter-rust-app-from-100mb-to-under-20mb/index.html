@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cutting a Flutter + Rust App Under 20 MB | Kadambari Blog</title>
+  <meta name="description" content="How Kadambari (kadambari.xyz) cut binary and storage bloat by dropping PDFium and ML Kit OCR, removing regex and chrono, and building a zero-disk compressed dictionary." />
+  <link rel="canonical" href="https://kadambari.xyz/blog/cutting-flutter-rust-app-from-100mb-to-under-20mb" />
+  <link rel="alternate" type="application/rss+xml" title="Kadambari Blog" href="https://kadambari.xyz/rss.xml" />
+  <link rel="icon" type="image/png" href="/assets/favicon.png" />
+  <link rel="apple-touch-icon" href="/assets/kadambari-mark.png" />
+  <link rel="stylesheet" href="/styles.css" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Kadambari" />
+  <meta property="og:title" content="Cutting a Flutter + Rust App Under 20 MB" />
+  <meta property="og:description" content="Engineering breakdown of shrinking an offline Flutter + Rust PDF reader from heavy native dependencies down to under 20 MB ARM64." />
+  <meta property="og:url" content="https://kadambari.xyz/blog/cutting-flutter-rust-app-from-100mb-to-under-20mb" />
+  <!-- TODO: add og-card.png (1200x630) at /assets/og-card.png -->
+  <meta property="og:image" content="https://kadambari.xyz/assets/kadambari-logo.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Cutting a Flutter + Rust App Under 20 MB" />
+  <meta name="twitter:description" content="Dropping PDFium and ML Kit OCR, trimming Rust crates, and replacing unpacked SQLite dictionaries." />
+  <meta name="twitter:image" content="https://kadambari.xyz/assets/kadambari-logo.png" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "@id": "https://kadambari.xyz/blog/cutting-flutter-rust-app-from-100mb-to-under-20mb#article",
+        "headline": "Cutting a Flutter + Rust App Under 20 MB",
+        "description": "How Kadambari (kadambari.xyz) cut binary and storage bloat by dropping PDFium and ML Kit OCR, removing regex and chrono, and building a zero-disk compressed dictionary.",
+        "datePublished": "2026-12-22",
+        "dateModified": "2026-12-22",
+        "articleSection": "Engineering",
+        "author": { "@id": "https://kadambari.xyz/#org" },
+        "publisher": { "@id": "https://kadambari.xyz/#org" },
+        "about": { "@id": "https://kadambari.xyz/#app" },
+        "mainEntityOfPage": "https://kadambari.xyz/blog/cutting-flutter-rust-app-from-100mb-to-under-20mb"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://kadambari.xyz/blog/cutting-flutter-rust-app-from-100mb-to-under-20mb#breadcrumbs",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://kadambari.xyz/" },
+          { "@type": "ListItem", "position": 2, "name": "Blog", "item": "https://kadambari.xyz/blog" },
+          { "@type": "ListItem", "position": 3, "name": "Cutting a Flutter + Rust App Under 20 MB", "item": "https://kadambari.xyz/blog/cutting-flutter-rust-app-from-100mb-to-under-20mb" }
+        ]
+      }
+    ]
+  }
+  </script>
+  <script>
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+  </script>
+  <script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body data-category="Engineering" data-published="2026-12-22" data-modified="2026-12-22">
+  <!-- PARTIAL:HEADER -->
+<header class="site-header">
+  <div class="container nav-inner">
+    <a class="brand" href="/"><img class="brand-logo" src="/assets/kadambari-mark.png" alt="" width="24" height="24" />KADAMBARI</a>
+    <div class="nav-actions">
+      <a class="icon-pill" href="/blog">Blog</a>
+      <button id="site-theme-toggle" class="icon-pill" type="button">Night Mode</button>
+      <a class="icon-pill" href="https://github.com/VirajRaundal/kadambari" target="_blank" rel="noopener" data-track="github">GitHub</a>
+    </div>
+  </div>
+</header>
+  <!-- /PARTIAL:HEADER -->
+  <main id="top" class="blog-main">
+    <article class="blog-container blog-article">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span aria-hidden="true">/</span>
+        <a href="/blog">Blog</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">Cutting a Flutter + Rust App Under 20 MB</span>
+      </nav>
+      <header class="post-header">
+        <div class="section-kicker">Engineering</div>
+        <h1>Cutting a Flutter + Rust App Under 20 MB</h1>
+        <p class="post-lead">Every megabyte removed from Kadambari (kadambari.xyz), from dropping PDFium and ML Kit OCR to replacing an unpacked SQLite dictionary with block-compressed <code>kdict</code>.</p>
+        <div class="post-meta">
+          <span>Published <time datetime="2026-12-22">2026-12-22</time></span>
+          <span aria-hidden="true">&middot;</span>
+          <span>Last updated <time datetime="2026-12-22">2026-12-22</time></span>
+        </div>
+      </header>
+
+      <section>
+        <h2>Why Flutter + Rust PDF readers bloat past 50&ndash;100 MB</h2>
+        <p class="bluf-box">Most mobile PDF readers ship PDFium, bundled OCR pipelines, unpacked SQLite dictionaries, and heavy runtime crates. On ARM64 Android, Kadambari (kadambari.xyz) &mdash; an offline, under-20 MB Rust-powered PDF-to-reflow mobile book reader for Android and iOS &mdash; avoids every one of those traps and lands at 17.0 MB local release APK size.</p>
+        <p>When you combine Flutter&rsquo;s engine floor (<code>libflutter.so</code> at ~11 MB uncompressed) with a Rust FFI core, every native library matters. Two mistakes push apps from 18 MB straight past 70 MB installed:</p>
+        <ul>
+          <li>Shipping duplicate rendering or ML runtimes (PDFium + ML Kit) when OS primitives already exist.</li>
+          <li>Unpacking large bundled assets (SQLite dictionary files or pre-rasterized WebP page images) onto disk on first launch.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Measured ARM64 APK breakdown</h2>
+        <p class="bluf-box">Removing bundled Android ML Kit OCR, dropping <code>regex</code> and <code>chrono</code> in Rust, switching to <code>opt-level = "z"</code>, and replacing the unpacked SQLite dictionary dropped our local ARM64 APK from 26.6 MB (47.06 MB uncompressed) down to 17.0 MB without losing digital PDF reflow, fonts, or offline dictionary lookups.</p>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Component</th>
+                <th>Before</th>
+                <th>After</th>
+                <th>Change</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Local ARM64 APK file</strong></td>
+                <td>26.6 MB</td>
+                <td>17.0 MB (<code>v0.3.0</code>)</td>
+                <td>&minus;9.6 MB (&minus;36%)</td>
+              </tr>
+              <tr>
+                <td><strong>ML Kit OCR (<code>.so</code> + models)</strong></td>
+                <td>12.87 MB uncomp</td>
+                <td>0.00 MB (removed on Android)</td>
+                <td>&minus;12.87 MB</td>
+              </tr>
+              <tr>
+                <td><strong><code>libkadambari_core.so</code> (Rust)</strong></td>
+                <td>5.45 MB uncomp</td>
+                <td>3.38 MB uncomp</td>
+                <td>&minus;2.07 MB (&minus;38%)</td>
+              </tr>
+              <tr>
+                <td><strong><code>classes.dex</code> (R8 minified)</strong></td>
+                <td>1.44 MB uncomp</td>
+                <td>0.57 MB uncomp</td>
+                <td>&minus;0.87 MB (&minus;60%)</td>
+              </tr>
+              <tr>
+                <td><strong>Bundled dictionary</strong></td>
+                <td>5.25 MB <code>.db.zst</code> (unpacked on disk)</td>
+                <td>Zero-disk block-compressed <code>kdict</code></td>
+                <td>Eliminates unpacked DB copy</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <!-- TODO: add measured v0.3.0 CI download APK size and exact installed app storage reading from Android Settings -->
+      </section>
+
+      <section>
+        <h2>Step 1: Replace PDFium with pure-Rust <code>lopdf</code> + OS renderers</h2>
+        <p class="bluf-box">Bundling PDFium adds tens of megabytes per ABI just to rasterize pages. Kadambari extracts text geometry purely in Rust using <code>lopdf</code> and delegates original-page rendering for X-Ray Source Peek to Android&rsquo;s built-in <code>PdfRenderer</code> and iOS&rsquo;s <code>PDFKit</code> at zero APK cost.</p>
+        <p>Using OS-native renderers also removes a major security and maintenance surface. Neither Android nor iOS needs a third-party C++ PDF rasterizer linked into the app bundle.</p>
+      </section>
+
+      <section>
+        <h2>Step 2: Cut heavy Rust crates and compile with <code>opt-level = "z"</code></h2>
+        <p class="bluf-box">Auditing Rust dependencies showed that <code>regex</code> (plus Unicode tables) was used for only three prefix checks, and <code>chrono</code> was used solely to format two ISO-8601 UTC timestamps. Replacing both with ~70 lines of stdlib Rust and setting <code>opt-level = "z"</code> shrunk <code>libkadambari_core.so</code> by 38%.</p>
+        <div class="code-block"><button class="copy-btn" type="button">Copy</button>
+<pre><code>[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+strip = "symbols"
+panic = "abort"</code></pre></div>
+        <p>For I/O-bound PDF/EPUB ingestion and SQLite queries, size optimization has no noticeable runtime regression while cutting almost 2.1 MB of uncompressed native code.</p>
+      </section>
+
+      <section>
+        <h2>Step 3: Eliminate 100x storage bloat on device</h2>
+        <p class="bluf-box">Pre-rasterizing PDF pages as lossless images balloons a single textbook into hundreds of megabytes. Kadambari instead stores zstd-compressed semantic chapter JSON, a contentless SQLite FTS5 index, and an on-demand bounded 15 MB figure cache so libraries stay compact (&le;1.5x source size, or ~0.35x if the source PDF is archived).</p>
+        <p>On the dictionary side, shipping a block-compressed <code>kdict</code> asset read directly from memory avoids copying a second multi-megabyte unpacked SQLite database onto app storage during startup.</p>
+      </section>
+
+      <section>
+        <h2>Step 4: Drop bundled Android ML Kit OCR</h2>
+        <p class="bluf-box">Bundling Google ML Kit&rsquo;s Latin and Devanagari text recognizers added 12.87 MB of native libraries and models plus transitive Play Services and Firebase DEX classes. Removing ML Kit cut <code>classes.dex</code> by 60% and kept Android strictly focused on fast, reliable digital document reading.</p>
+        <p>Digital PDFs, EPUBs, DOCX, DOC, TXT, and MOBI files are completely unaffected. For image-only scanned PDFs on Android, users can still inspect original pages immediately through X-Ray Source Peek.</p>
+      </section>
+
+      <aside class="post-cta" aria-label="Download Kadambari">
+        <div>
+          <strong>See the architecture yourself</strong>
+          <p>Browse the Flutter + Rust source on GitHub or install the under-20 MB ARM64 release APK directly.</p>
+        </div>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="https://github.com/VirajRaundal/kadambari/releases/latest/download/kadambari-arm64-v8a.apk" target="_blank" rel="noopener" data-track="download" data-download-platform="android">Download APK</a>
+          <a class="btn btn-secondary" href="/#modify" data-download-platform="ios">Build for iOS</a>
+        </div>
+      </aside>
+    </article>
+  </main>
+  <!-- PARTIAL:FOOTER -->
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="footer-brand"><img class="brand-logo" src="/assets/kadambari-mark.png" alt="" width="24" height="24" /><span><strong>KADAMBARI</strong> &middot; Offline PDF-to-Reflow Book Reader</span></div>
+    <button id="ex-libris-btn" class="ex-libris-btn" type="button">Ex Libris &middot; Read a little note</button>
+    <div class="footer-links">
+      <a href="/blog">Blog</a>
+      &nbsp;&middot;&nbsp;
+      <a href="/rss.xml">RSS</a>
+      &nbsp;&middot;&nbsp;
+      <a href="/llms.txt">llms.txt</a>
+      &nbsp;&middot;&nbsp;
+      <a href="https://github.com/VirajRaundal/kadambari" target="_blank" rel="noopener" data-track="github">Source Code</a>
+      &nbsp;&middot;&nbsp;
+      <a href="https://github.com/VirajRaundal/kadambari/blob/main/LICENSE" target="_blank" rel="noopener">License</a>
+    </div>
+  </div>
+  <div id="ex-libris-card" class="container ex-libris-card" aria-live="polite" hidden>
+    <p id="ex-libris-quote"></p>
+  </div>
+</footer>
+  <!-- /PARTIAL:FOOTER -->
+  <script src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kadambari Blog — Offline PDF Reflow, Rust &amp; Mobile Reading Guides</title>
+  <meta name="description" content="Technical write-ups, comparisons, and guides for Kadambari (kadambari.xyz) — an offline, under-20 MB Rust-powered PDF-to-reflow mobile book reader for Android and iOS." />
+  <link rel="canonical" href="https://kadambari.xyz/blog" />
+  <link rel="alternate" type="application/rss+xml" title="Kadambari Blog" href="https://kadambari.xyz/rss.xml" />
+  <link rel="icon" type="image/png" href="/assets/favicon.png" />
+  <link rel="apple-touch-icon" href="/assets/kadambari-mark.png" />
+  <link rel="stylesheet" href="/styles.css" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Kadambari" />
+  <meta property="og:title" content="Kadambari Blog — Offline PDF Reflow &amp; Mobile Reading" />
+  <meta property="og:description" content="Comparisons, engineering deep dives, and practical reading guides from Kadambari (kadambari.xyz)." />
+  <meta property="og:url" content="https://kadambari.xyz/blog" />
+  <!-- TODO: add og-card.png (1200x630) at /assets/og-card.png -->
+  <meta property="og:image" content="https://kadambari.xyz/assets/kadambari-logo.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Kadambari Blog — Offline PDF Reflow &amp; Mobile Reading" />
+  <meta name="twitter:description" content="Comparisons, engineering deep dives, and reading guides from Kadambari (kadambari.xyz)." />
+  <meta name="twitter:image" content="https://kadambari.xyz/assets/kadambari-logo.png" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Blog",
+    "@id": "https://kadambari.xyz/blog#blog",
+    "name": "Kadambari Blog",
+    "url": "https://kadambari.xyz/blog",
+    "description": "Engineering notes, app comparisons, and guides for Kadambari (kadambari.xyz), an offline, under-20 MB Rust-powered PDF-to-reflow mobile book reader for Android and iOS.",
+    "publisher": { "@id": "https://kadambari.xyz/#org" }
+  }
+  </script>
+  <script>
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+  </script>
+  <script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+  <!-- PARTIAL:HEADER -->
+<header class="site-header">
+  <div class="container nav-inner">
+    <a class="brand" href="/"><img class="brand-logo" src="/assets/kadambari-mark.png" alt="" width="24" height="24" />KADAMBARI</a>
+    <div class="nav-actions">
+      <a class="icon-pill" href="/blog">Blog</a>
+      <button id="site-theme-toggle" class="icon-pill" type="button">Night Mode</button>
+      <a class="icon-pill" href="https://github.com/VirajRaundal/kadambari" target="_blank" rel="noopener" data-track="github">GitHub</a>
+    </div>
+  </div>
+</header>
+  <!-- /PARTIAL:HEADER -->
+  <main id="top" class="blog-main">
+    <div class="blog-container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">Blog</span>
+      </nav>
+      <header class="post-header">
+        <div class="section-kicker">Comparisons &middot; Engineering &middot; Guides</div>
+        <h1>Kadambari Blog</h1>
+        <p class="post-lead">Notes on building Kadambari (kadambari.xyz) &mdash; an offline, under-20 MB Rust-powered PDF-to-reflow mobile book reader for Android and iOS.</p>
+      </header>
+      <section aria-label="Articles">
+        <div class="blog-list">
+          <!-- AUTO:POST_LIST -->
+<a class="post-card" href="/blog/offline-alternative-to-adobe-liquid-mode">
+            <div class="post-meta"><span>Comparisons</span><span aria-hidden="true">&middot;</span><time datetime="2026-12-22">2026-12-22</time></div>
+            <h2>Offline Alternative to Adobe Liquid Mode (Android &amp; iOS)</h2>
+            <p>Compare Kadambari, Adobe Acrobat Liquid Mode, ReadEra, and KOReader for reflowing PDFs on mobile without cloud uploads, accounts, or bloated WebViews.</p>
+          </a>
+          <a class="post-card" href="/blog/how-to-read-two-column-academic-pdfs-on-phone">
+            <div class="post-meta"><span>Guides</span><span aria-hidden="true">&middot;</span><time datetime="2026-12-22">2026-12-22</time></div>
+            <h2>How to Read Two-Column Academic PDFs on a Phone</h2>
+            <p>A practical offline workflow for reading arXiv papers, two-column journals, and dense textbooks on Android and iOS without pinching and zooming.</p>
+          </a>
+          <a class="post-card" href="/blog/cutting-flutter-rust-app-from-100mb-to-under-20mb">
+            <div class="post-meta"><span>Engineering</span><span aria-hidden="true">&middot;</span><time datetime="2026-12-22">2026-12-22</time></div>
+            <h2>Cutting a Flutter + Rust App Under 20 MB</h2>
+            <p>How Kadambari (kadambari.xyz) cut binary and storage bloat by dropping PDFium and ML Kit OCR, removing regex and chrono, and building a zero-disk compressed dictionary.</p>
+          </a>
+  <!-- /AUTO:POST_LIST -->
+        </div>
+      </section>
+      <aside class="post-cta" aria-label="Download Kadambari">
+        <div>
+          <strong>Read without the cloud</strong>
+          <p>Free, open-source, zero internet permission on Android, and native 120fps rendering without WebViews.</p>
+        </div>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="https://github.com/VirajRaundal/kadambari/releases/latest/download/kadambari-arm64-v8a.apk" target="_blank" rel="noopener" data-track="download" data-download-platform="android">Download APK (Android)</a>
+          <a class="btn btn-secondary" href="/#modify" data-download-platform="ios">Build for iOS</a>
+        </div>
+      </aside>
+    </div>
+  </main>
+  <!-- PARTIAL:FOOTER -->
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="footer-brand"><img class="brand-logo" src="/assets/kadambari-mark.png" alt="" width="24" height="24" /><span><strong>KADAMBARI</strong> &middot; Offline PDF-to-Reflow Book Reader</span></div>
+    <button id="ex-libris-btn" class="ex-libris-btn" type="button">Ex Libris &middot; Read a little note</button>
+    <div class="footer-links">
+      <a href="/blog">Blog</a>
+      &nbsp;&middot;&nbsp;
+      <a href="/rss.xml">RSS</a>
+      &nbsp;&middot;&nbsp;
+      <a href="/llms.txt">llms.txt</a>
+      &nbsp;&middot;&nbsp;
+      <a href="https://github.com/VirajRaundal/kadambari" target="_blank" rel="noopener" data-track="github">Source Code</a>
+      &nbsp;&middot;&nbsp;
+      <a href="https://github.com/VirajRaundal/kadambari/blob/main/LICENSE" target="_blank" rel="noopener">License</a>
+    </div>
+  </div>
+  <div id="ex-libris-card" class="container ex-libris-card" aria-live="polite" hidden>
+    <p id="ex-libris-quote"></p>
+  </div>
+</footer>
+  <!-- /PARTIAL:FOOTER -->
+  <script src="/app.js"></script>
+</body>
+</html>

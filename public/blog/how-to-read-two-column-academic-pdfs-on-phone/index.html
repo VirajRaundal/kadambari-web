@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>How to Read Two-Column Academic PDFs on a Phone | Kadambari Blog</title>
+  <meta name="description" content="A practical offline workflow for reading arXiv papers, two-column journals, and dense textbooks on Android and iOS without pinching and zooming." />
+  <link rel="canonical" href="https://kadambari.xyz/blog/how-to-read-two-column-academic-pdfs-on-phone" />
+  <link rel="alternate" type="application/rss+xml" title="Kadambari Blog" href="https://kadambari.xyz/rss.xml" />
+  <link rel="icon" type="image/png" href="/assets/favicon.png" />
+  <link rel="apple-touch-icon" href="/assets/kadambari-mark.png" />
+  <link rel="stylesheet" href="/styles.css" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Kadambari" />
+  <meta property="og:title" content="How to Read Two-Column Academic PDFs on a Phone" />
+  <meta property="og:description" content="Read arXiv papers and multi-column journals offline with gutter detection, X-Ray Source Peek, and Obsidian Markdown export." />
+  <meta property="og:url" content="https://kadambari.xyz/blog/how-to-read-two-column-academic-pdfs-on-phone" />
+  <!-- TODO: add og-card.png (1200x630) at /assets/og-card.png -->
+  <meta property="og:image" content="https://kadambari.xyz/assets/kadambari-logo.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="How to Read Two-Column Academic PDFs on a Phone" />
+  <meta name="twitter:description" content="Stop pinching and zooming through arXiv papers and dense journals on mobile." />
+  <meta name="twitter:image" content="https://kadambari.xyz/assets/kadambari-logo.png" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "@id": "https://kadambari.xyz/blog/how-to-read-two-column-academic-pdfs-on-phone#article",
+        "headline": "How to Read Two-Column Academic PDFs on a Phone",
+        "description": "A practical offline workflow for reading arXiv papers, two-column journals, and dense textbooks on Android and iOS without pinching and zooming.",
+        "datePublished": "2026-12-22",
+        "dateModified": "2026-12-22",
+        "articleSection": "Guides",
+        "author": { "@id": "https://kadambari.xyz/#org" },
+        "publisher": { "@id": "https://kadambari.xyz/#org" },
+        "about": { "@id": "https://kadambari.xyz/#app" },
+        "mainEntityOfPage": "https://kadambari.xyz/blog/how-to-read-two-column-academic-pdfs-on-phone"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://kadambari.xyz/blog/how-to-read-two-column-academic-pdfs-on-phone#breadcrumbs",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://kadambari.xyz/" },
+          { "@type": "ListItem", "position": 2, "name": "Blog", "item": "https://kadambari.xyz/blog" },
+          { "@type": "ListItem", "position": 3, "name": "How to Read Two-Column Academic PDFs on a Phone", "item": "https://kadambari.xyz/blog/how-to-read-two-column-academic-pdfs-on-phone" }
+        ]
+      }
+    ]
+  }
+  </script>
+  <script>
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+  </script>
+  <script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body data-category="Guides" data-published="2026-12-22" data-modified="2026-12-22">
+  <!-- PARTIAL:HEADER -->
+<header class="site-header">
+  <div class="container nav-inner">
+    <a class="brand" href="/"><img class="brand-logo" src="/assets/kadambari-mark.png" alt="" width="24" height="24" />KADAMBARI</a>
+    <div class="nav-actions">
+      <a class="icon-pill" href="/blog">Blog</a>
+      <button id="site-theme-toggle" class="icon-pill" type="button">Night Mode</button>
+      <a class="icon-pill" href="https://github.com/VirajRaundal/kadambari" target="_blank" rel="noopener" data-track="github">GitHub</a>
+    </div>
+  </div>
+</header>
+  <!-- /PARTIAL:HEADER -->
+  <main id="top" class="blog-main">
+    <article class="blog-container blog-article">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span aria-hidden="true">/</span>
+        <a href="/blog">Blog</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">How to Read Two-Column Academic PDFs on a Phone</span>
+      </nav>
+      <header class="post-header">
+        <div class="section-kicker">Guides</div>
+        <h1>How to Read Two-Column Academic PDFs on a Phone</h1>
+        <p class="post-lead">Turn dense arXiv preprints and conference papers into single-column reading offline, while keeping one-tap access to every equation, table, and diagram.</p>
+        <div class="post-meta">
+          <span>Published <time datetime="2026-12-22">2026-12-22</time></span>
+          <span aria-hidden="true">&middot;</span>
+          <span>Last updated <time datetime="2026-12-22">2026-12-22</time></span>
+        </div>
+      </header>
+
+      <section>
+        <h2>Why academic PDFs break naive phone readers</h2>
+        <p class="bluf-box">Standard PDF viewers force horizontal panning across narrow columns, while naive text extractors merge left and right columns into unreadable sentences. Kadambari (kadambari.xyz) &mdash; an offline, under-20 MB Rust-powered PDF-to-reflow mobile book reader for Android and iOS &mdash; separates columns by geometry before reflowing prose into native mobile pages.</p>
+        <p>Conference proceedings and arXiv PDFs are typeset for US Letter or A4 print sheets. On a 6-inch screen, three problems show up immediately:</p>
+        <ul>
+          <li><strong>Interleaved lines:</strong> Sorting spans strictly by Y-coordinate glues column 1 directly into column 2.</li>
+          <li><strong>Running headers &amp; page numbers:</strong> Repeating journal titles interrupt every page break.</li>
+          <li><strong>Equations and figures:</strong> Pure text extraction cannot reproduce matrix notation or plots accurately.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>A 4-step offline workflow in Kadambari</h2>
+        <p class="bluf-box">Import the PDF locally, switch the document&rsquo;s Reflow Studio profile to Academic when needed, double-check figures or formulas with a two-finger X-Ray Source Peek, and export annotated passages straight to Obsidian Markdown or EPUB 3.</p>
+        <ol>
+          <li><strong>Detect columns and trim margins in Reflow Studio:</strong> Kadambari defaults to the Novel profile, and you can switch any paper to the <em>Academic</em> layout profile (or crop running headers and footers visually) without re-uploading anything.</li>
+          <li><strong>Strip repeated headers and dehyphenate line wraps:</strong> Repeated top/bottom margins are filtered during reflow, and split line-end words are rejoined offline using a bundled FST dictionary.</li>
+          <li><strong>Verify equations and plots with X-Ray Source Peek:</strong> Tap anywhere with two fingers to view the exact original PDF page rendered by OS-native <code>PdfRenderer</code> (Android) or <code>PDFKit</code> (iOS), aligned to your paragraph&rsquo;s normalized <code>SourceAnchor</code>.</li>
+          <li><strong>Search and export notes offline:</strong> Contentless SQLite FTS5 lets you search across chapters instantly, and highlights export cleanly as EPUB 3 or Obsidian-compatible Markdown files.</li>
+        </ol>
+      </section>
+
+      <section>
+        <h2>Choosing the right layout profile</h2>
+        <p class="bluf-box">Use the Novel profile for linear prose, Academic for multi-column papers with footnotes, and Technical for code listings and indented blocks. Every setting reflows cleanly without corrupting saved highlights because anchors reference immutable block IDs and UTF-16 offsets.</p>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Document type</th>
+                <th>Best Reflow Studio profile</th>
+                <th>Why it helps</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Novels &amp; essays</td>
+                <td>Novel (default)</td>
+                <td>Prose-first dehyphenation, first-line indents, and optical hanging hyphens.</td>
+              </tr>
+              <tr>
+                <td>arXiv &amp; IEEE papers</td>
+                <td>Academic</td>
+                <td>Multi-column gutter ordering and footnote preservation.</td>
+              </tr>
+              <tr>
+                <td>Programming books</td>
+                <td>Technical</td>
+                <td>Preserves code indentation and line breaks alongside X-Ray diagram peeks.</td>
+              </tr>
+              <tr>
+                <td>Scanned handouts</td>
+                <td>X-Ray Source Peek</td>
+                <td>Reads the crisp original page directly on Android (no bundled ML Kit bloat).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section>
+        <h2>Exporting paper highlights to Obsidian Markdown</h2>
+        <p class="bluf-box">Every highlight in Kadambari is grouped by book folder and remembers both its reflowed block offset and its origin PDF page number. Exporting generates clean Markdown ready for Obsidian, Logseq, or plain-text archives with zero cloud sync.</p>
+        <p>Because notes stay in standard Markdown and EPUB 3, your research library outlives any single app. You can keep papers and annotations entirely local or move them through your own encrypted backup tools.</p>
+      </section>
+
+      <aside class="post-cta" aria-label="Download Kadambari">
+        <div>
+          <strong>Read papers comfortably offline</strong>
+          <p>Under-20 MB Rust-powered PDF-to-reflow reader for Android &amp; iOS. Zero internet permission on Android, zero WebViews.</p>
+        </div>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="https://github.com/VirajRaundal/kadambari/releases/latest/download/kadambari-arm64-v8a.apk" target="_blank" rel="noopener" data-track="download" data-download-platform="android">Download APK</a>
+          <a class="btn btn-secondary" href="/#modify" data-download-platform="ios">Build for iOS</a>
+        </div>
+      </aside>
+    </article>
+  </main>
+  <!-- PARTIAL:FOOTER -->
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="footer-brand"><img class="brand-logo" src="/assets/kadambari-mark.png" alt="" width="24" height="24" /><span><strong>KADAMBARI</strong> &middot; Offline PDF-to-Reflow Book Reader</span></div>
+    <button id="ex-libris-btn" class="ex-libris-btn" type="button">Ex Libris &middot; Read a little note</button>
+    <div class="footer-links">
+      <a href="/blog">Blog</a>
+      &nbsp;&middot;&nbsp;
+      <a href="/rss.xml">RSS</a>
+      &nbsp;&middot;&nbsp;
+      <a href="/llms.txt">llms.txt</a>
+      &nbsp;&middot;&nbsp;
+      <a href="https://github.com/VirajRaundal/kadambari" target="_blank" rel="noopener" data-track="github">Source Code</a>
+      &nbsp;&middot;&nbsp;
+      <a href="https://github.com/VirajRaundal/kadambari/blob/main/LICENSE" target="_blank" rel="noopener">License</a>
+    </div>
+  </div>
+  <div id="ex-libris-card" class="container ex-libris-card" aria-live="polite" hidden>
+    <p id="ex-libris-quote"></p>
+  </div>
+</footer>
+  <!-- /PARTIAL:FOOTER -->
+  <script src="/app.js"></script>
+</body>
+</html>

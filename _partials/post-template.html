@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{TITLE}} | Kadambari Blog</title>
+  <meta name="description" content="{{DESCRIPTION}}" />
+  <link rel="canonical" href="https://kadambari.xyz/blog/{{SLUG}}" />
+  <link rel="alternate" type="application/rss+xml" title="Kadambari Blog" href="https://kadambari.xyz/rss.xml" />
+  <link rel="icon" type="image/png" href="/assets/favicon.png" />
+  <link rel="apple-touch-icon" href="/assets/kadambari-mark.png" />
+  <link rel="stylesheet" href="/styles.css" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Kadambari" />
+  <meta property="og:title" content="{{TITLE}}" />
+  <meta property="og:description" content="{{DESCRIPTION}}" />
+  <meta property="og:url" content="https://kadambari.xyz/blog/{{SLUG}}" />
+  <!-- TODO: add og-card.png (1200x630) at /assets/og-card.png -->
+  <meta property="og:image" content="https://kadambari.xyz/assets/kadambari-logo.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="{{TITLE}}" />
+  <meta name="twitter:description" content="{{DESCRIPTION}}" />
+  <meta name="twitter:image" content="https://kadambari.xyz/assets/kadambari-logo.png" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "@id": "https://kadambari.xyz/blog/{{SLUG}}#article",
+        "headline": "{{TITLE}}",
+        "description": "{{DESCRIPTION}}",
+        "datePublished": "{{DATE_PUBLISHED}}",
+        "dateModified": "{{DATE_MODIFIED}}",
+        "articleSection": "{{CATEGORY}}",
+        "author": { "@id": "https://kadambari.xyz/#org" },
+        "publisher": { "@id": "https://kadambari.xyz/#org" },
+        "about": { "@id": "https://kadambari.xyz/#app" },
+        "mainEntityOfPage": "https://kadambari.xyz/blog/{{SLUG}}"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://kadambari.xyz/blog/{{SLUG}}#breadcrumbs",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://kadambari.xyz/" },
+          { "@type": "ListItem", "position": 2, "name": "Blog", "item": "https://kadambari.xyz/blog" },
+          { "@type": "ListItem", "position": 3, "name": "{{TITLE}}", "item": "https://kadambari.xyz/blog/{{SLUG}}" }
+        ]
+      }
+    ]
+  }
+  </script>
+  <script>
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+  </script>
+  <script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body data-category="{{CATEGORY}}" data-published="{{DATE_PUBLISHED}}" data-modified="{{DATE_MODIFIED}}">
+  <!-- PARTIAL:HEADER -->
+  <!-- /PARTIAL:HEADER -->
+  <main id="top" class="blog-main">
+    <article class="blog-container blog-article">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span aria-hidden="true">/</span>
+        <a href="/blog">Blog</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">{{TITLE}}</span>
+      </nav>
+      <header class="post-header">
+        <div class="section-kicker">{{CATEGORY}}</div>
+        <h1>{{TITLE}}</h1>
+        <p class="post-lead">{{DESCRIPTION}}</p>
+        <div class="post-meta">
+          <span>Published <time datetime="{{DATE_PUBLISHED}}">{{DATE_PUBLISHED}}</time></span>
+          <span aria-hidden="true">&middot;</span>
+          <span>Last updated <time datetime="{{DATE_MODIFIED}}">{{DATE_MODIFIED}}</time></span>
+        </div>
+      </header>
+      <section>
+        <h2>Section Heading</h2>
+        <p class="bluf-box">Concise 40–60 word direct answer immediately under the H2.</p>
+      </section>
+      <aside class="post-cta" aria-label="Download Kadambari">
+        <div>
+          <strong>Try Kadambari offline</strong>
+          <p>Under-20 MB Rust-powered PDF-to-reflow mobile book reader for Android &amp; iOS. Zero internet permission on Android, zero accounts, zero WebViews.</p>
+        </div>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="https://github.com/VirajRaundal/kadambari/releases/latest/download/kadambari-arm64-v8a.apk" target="_blank" rel="noopener" data-track="download" data-download-platform="android">Download APK</a>
+          <a class="btn btn-secondary" href="/#modify" data-download-platform="ios">Build for iOS</a>
+        </div>
+      </aside>
+    </article>
+  </main>
+  <!-- PARTIAL:FOOTER -->
+  <!-- /PARTIAL:FOOTER -->
+  <script src="/app.js"></script>
+</body>
+</html>

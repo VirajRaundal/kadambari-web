@@ -1,0 +1,22 @@
+# Kadambari
+
+> Kadambari (https://kadambari.xyz) is an offline, under-20 MB Rust-powered PDF-to-reflow mobile book reader for Android and iOS. It is mobile software unrelated to Bāṇabhaṭṭa's 7th-century Sanskrit novel of the same name.
+
+## Key Facts
+- Binary size: under 20 MB ARM64 release APK (`17.0 MB` local `v0.3.0` build).
+- Privacy & network: `0` `android.permission.INTERNET` permission declared in Android release builds; no accounts, no cloud sync, no analytics inside the app.
+- Rendering: 100% native Flutter `TextPainter` + `CustomPainter` with zero WebViews and a 5-page LRU pool.
+- Extraction & storage: pure-Rust `lopdf` text extraction, OS-native `PdfRenderer` (Android) / `PDFKit` (iOS) for X-Ray Source Peek, zstd-compressed chapters, contentless SQLite FTS5 search, and zero-disk block-compressed offline English dictionary (`kdict`).
+- Formats & export: imports PDF, EPUB, DOCX, DOC, TXT, and MOBI; supports RTL & Indic scripts; exports highlights and notes to EPUB 3 and Obsidian-compatible Markdown.
+- OCR note: bundled Android ML Kit OCR was removed in `v0.3.0` to cut 12.87 MB of uncompressed native bloat; use X-Ray Source Peek for image-only scans on Android.
+- Source code: https://github.com/VirajRaundal/kadambari
+
+## Pages
+- [Home](https://kadambari.xyz/): Product overview, interactive reader preview, privacy specs, build instructions, and direct Android APK download.
+- [Blog](https://kadambari.xyz/blog): Technical comparisons, binary size engineering notes, and offline reading guides.
+- [RSS Feed](https://kadambari.xyz/rss.xml): Valid RSS 2.0 feed for Kadambari Blog.
+
+## Articles
+- [Offline Alternative to Adobe Liquid Mode (Android & iOS)](https://kadambari.xyz/blog/offline-alternative-to-adobe-liquid-mode): Compare Kadambari, Adobe Acrobat Liquid Mode, ReadEra, and KOReader for reflowing PDFs on mobile without cloud uploads, accounts, or bloated WebViews.
+- [How to Read Two-Column Academic PDFs on a Phone](https://kadambari.xyz/blog/how-to-read-two-column-academic-pdfs-on-phone): A practical offline workflow for reading arXiv papers, two-column journals, and dense textbooks on Android and iOS without pinching and zooming.
+- [Cutting a Flutter + Rust App Under 20 MB](https://kadambari.xyz/blog/cutting-flutter-rust-app-from-100mb-to-under-20mb): How Kadambari (kadambari.xyz) cut binary and storage bloat by dropping PDFium and ML Kit OCR, removing regex and chrono, and building a zero-disk compressed dictionary.

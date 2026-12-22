@@ -552,7 +552,18 @@
   /** @param {MouseEvent} ev */
   const onTrackedClick = (ev) => {
     if (isLocalHost || optOut || (ev.type === 'auxclick' && ev.button !== 1)) return;
-    const el = /** @type {HTMLElement | null} */ (ev.target)?.closest('[data-track]');
+    const target = /** @type {HTMLElement | null} */ (ev.target);
+    const dlEl = target?.closest('[data-download-platform]');
+    if (dlEl) {
+      const platform = dlEl.getAttribute('data-download-platform') || 'unknown';
+      /** @type {any} */ (window).va?.('event', {
+        name: 'app_download_click',
+        platform,
+        page: window.location.pathname,
+      });
+      return;
+    }
+    const el = target?.closest('[data-track]');
     const event = el?.getAttribute('data-track');
     if (event === 'github' || event === 'support' || event === 'download') {
       /** @type {any} */ (window).va?.('event', { name: event });

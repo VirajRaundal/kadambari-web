@@ -3,14 +3,123 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Kadambari &middot; Offline Book &amp; PDF Reader for Android &amp; iOS</title>
+  <title>Kadambari — Offline, Under-20 MB PDF-to-Reflow Book Reader (Android &amp; iOS)</title>
   <meta
     name="description"
-    content="A free, 100% offline reading app for PDF, Word, EPUB, TXT, and MOBI files. Read PDFs like comfortable e-books, look up words offline, export your highlights and notes anytime, and keep your library private."
+    content="Kadambari (kadambari.xyz) is an offline, under-20 MB Rust-powered PDF-to-reflow mobile book reader for Android and iOS. Zero internet permission, native 120fps rendering without WebViews, offline dictionary, and EPUB 3 &amp; Obsidian Markdown export."
   />
-  <link rel="icon" type="image/png" href="assets/favicon.png" />
-  <link rel="apple-touch-icon" href="assets/kadambari-mark.png" />
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="canonical" href="https://kadambari.xyz/" />
+  <link rel="alternate" type="application/rss+xml" title="Kadambari Blog" href="https://kadambari.xyz/rss.xml" />
+  <link rel="icon" type="image/png" href="/assets/favicon.png" />
+  <link rel="apple-touch-icon" href="/assets/kadambari-mark.png" />
+  <link rel="stylesheet" href="/styles.css" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Kadambari" />
+  <meta property="og:title" content="Kadambari — Offline, Under-20 MB PDF-to-Reflow Book Reader" />
+  <meta property="og:description" content="Turn PDFs, EPUBs, Word files, TXT, and MOBI books into comfortable native e-book pages offline on Android and iOS. Zero accounts, zero WebViews, zero internet permission on Android." />
+  <meta property="og:url" content="https://kadambari.xyz/" />
+  <!-- TODO: add og-card.png (1200x630) at /assets/og-card.png -->
+  <meta property="og:image" content="https://kadambari.xyz/assets/kadambari-logo.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Kadambari — Offline, Under-20 MB PDF-to-Reflow Book Reader" />
+  <meta name="twitter:description" content="An offline, under-20 MB Rust-powered PDF-to-reflow mobile book reader for Android and iOS." />
+  <meta name="twitter:image" content="https://kadambari.xyz/assets/kadambari-logo.png" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://kadambari.xyz/#org",
+        "name": "Kadambari",
+        "url": "https://kadambari.xyz/",
+        "logo": "https://kadambari.xyz/assets/kadambari-logo.png",
+        "description": "Independent developer of Kadambari (kadambari.xyz), an offline, under-20 MB Rust-powered PDF-to-reflow mobile book reader for Android and iOS.",
+        "sameAs": [
+          "https://github.com/VirajRaundal/kadambari",
+          "https://github.com/VirajRaundal/kadambari-web"
+        ]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://kadambari.xyz/#website",
+        "name": "Kadambari",
+        "url": "https://kadambari.xyz/",
+        "publisher": { "@id": "https://kadambari.xyz/#org" }
+      },
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://kadambari.xyz/#app",
+        "name": "Kadambari",
+        "applicationCategory": "BooksAndReferenceApplication",
+        "operatingSystem": "Android 9+, iOS",
+        "fileSize": "17MB",
+        "dateModified": "2026-12-22",
+        "url": "https://kadambari.xyz/",
+        "downloadUrl": "https://github.com/VirajRaundal/kadambari/releases/latest/download/kadambari-arm64-v8a.apk",
+        "publisher": { "@id": "https://kadambari.xyz/#org" },
+        "description": "Kadambari (kadambari.xyz) is an offline, under-20 MB Rust-powered PDF-to-reflow mobile book reader for Android and iOS — distinct from Bāṇabhaṭṭa's 7th-century Sanskrit novel.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "featureList": [
+          "Zero android.permission.INTERNET permission on Android",
+          "Under-20 MB ARM64 release APK size",
+          "Native Flutter TextPainter and CustomPainter rendering with zero WebViews",
+          "Pure-Rust lopdf text extraction paired with OS-native PdfRenderer and PDFKit",
+          "Zstd-compressed chapter bundles and contentless SQLite FTS5 search",
+          "Zero-disk block-compressed offline English dictionary (kdict)",
+          "EPUB and MOBI CSS styling preservation with first-line indents and optical hanging hyphens",
+          "X-Ray Source Peek to inspect original PDF pages offline",
+          "Reflow Studio for margin cropping and layout profiles",
+          "EPUB 3 and Obsidian-compatible Markdown highlight export",
+          "Supports PDF, EPUB, DOCX, DOC, TXT, and MOBI formats plus RTL and Indic scripts"
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://kadambari.xyz/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is Kadambari (kadambari.xyz)?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Kadambari (kadambari.xyz) is a free, open-source, offline, under-20 MB Rust-powered PDF-to-reflow mobile book reader for Android and iOS. It is software unrelated to Bāṇabhaṭṭa's 7th-century Sanskrit novel of the same name."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does Kadambari upload my PDFs to the cloud?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Android release builds do not declare android.permission.INTERNET at all, so the app cannot connect to any server. All parsing, storage, search, highlights, and dictionary lookups run locally on your device."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which file formats does Kadambari support?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Kadambari imports PDF, EPUB, DOCX, DOC, TXT, and MOBI files, supports right-to-left and Indic scripts, and exports notes and highlights to EPUB 3 and Obsidian-compatible Markdown."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How is Kadambari under 20 MB?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Instead of bundling PDFium or Chromium WebViews, Kadambari uses pure-Rust lopdf for text extraction, OS-native PdfRenderer (Android) and PDFKit (iOS) for source page peeks, opt-level = z Rust compilation without regex or chrono crates, and a block-compressed zero-disk offline dictionary (kdict)."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <!-- TODO: add X, Play Store, App Store, and AlternativeTo URLs to Organization.sameAs once published -->
   <script>
     window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
   </script>
@@ -19,8 +128,9 @@
 <body>
   <header class="site-header">
     <div class="container nav-inner">
-      <a class="brand" href="#top"><img class="brand-logo" src="assets/kadambari-mark.png" alt="" width="24" height="24" />KADAMBARI</a>
+      <a class="brand" href="/"><img class="brand-logo" src="/assets/kadambari-mark.png" alt="" width="24" height="24" />KADAMBARI</a>
       <div class="nav-actions">
+        <a class="icon-pill" href="/blog">Blog</a>
         <button id="site-theme-toggle" class="icon-pill" type="button">Night Mode</button>
         <a class="icon-pill" href="https://github.com/VirajRaundal/kadambari" target="_blank" rel="noopener" data-track="github">GitHub</a>
       </div>
@@ -62,7 +172,7 @@
               <!-- Library -->
               <div id="v-screen-library" class="v-screen">
                 <div class="v-lib-appbar">
-                  <span class="v-lib-title"><img class="v-lib-logo" src="assets/kadambari-mark.png" alt="" width="18" height="18" />Kadambari</span>
+                  <span class="v-lib-title"><img class="v-lib-logo" src="/assets/kadambari-mark.png" alt="" width="18" height="18" />Kadambari</span>
                   <div class="v-lib-icons" aria-hidden="true">
                     <svg class="v-icon-svg" viewBox="0 0 24 24"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><path d="M12 2a10 10 0 0 0-9.95 9.1 10 10 0 0 0 6.53 10.4A2 2 0 0 0 11 19.6v-1.1a2 2 0 0 1 2-2h2.2a4.8 4.8 0 0 0 4.8-4.8A9.7 9.7 0 0 0 12 2z"/></svg>
                     <svg class="v-icon-svg" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
@@ -421,12 +531,12 @@ open ios/Runner.xcworkspace
       <div class="container">
         <div class="download-box reveal">
           <div>
-            <img class="download-logo" src="assets/kadambari-logo.png" alt="Kadambari" width="76" height="76" />
+            <img class="download-logo" src="/assets/kadambari-logo.png" alt="Kadambari" width="76" height="76" />
             <div class="section-kicker">Direct Download &middot; No App Store Needed</div>
             <h2>Install Kadambari directly.</h2>
             <p style="margin-bottom:24px;">Grab the Android app file straight from GitHub with no store account, no fees, and no tracking.</p>
             <div class="cta-row">
-              <a class="btn btn-primary" href="https://github.com/VirajRaundal/kadambari/releases/latest/download/kadambari-arm64-v8a.apk" target="_blank" rel="noopener" data-track="download">Download APK (Android)</a>
+              <a class="btn btn-primary" href="https://github.com/VirajRaundal/kadambari/releases/latest/download/kadambari-arm64-v8a.apk" target="_blank" rel="noopener" data-track="download" data-download-platform="android">Download APK (Android)</a>
             </div>
           </div>
           <ol class="step-list" aria-label="Android Install Guide">
@@ -434,6 +544,61 @@ open ios/Runner.xcworkspace
             <li><span class="step-num">2</span><div><strong>Tap the file</strong> in Downloads and allow <em>Install unknown apps</em> once when Android asks.</div></li>
             <li><span class="step-num">3</span><div><strong>Share any book into Kadambari</strong> from Files or WhatsApp, or tap <em>+ Import Book</em> inside your library.</div></li>
           </ol>
+        </div>
+      </div>
+    </section>
+
+    <section id="blog" class="section home-blog">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-kicker">Engineering &amp; Guides</div>
+          <h2>Latest from the Blog</h2>
+          <p>Deep dives into offline PDF reflow, shrinking a Flutter + Rust binary under 20 MB, and reading academic papers on phones.</p>
+        </div>
+        <div class="blog-list blog-list-compact">
+          <a class="post-card" href="/blog/offline-alternative-to-adobe-liquid-mode">
+            <div class="post-meta"><span>Comparisons</span><span aria-hidden="true">&middot;</span><time datetime="2026-12-22">2026-12-22</time></div>
+            <h3>Offline Alternative to Adobe Liquid Mode</h3>
+            <p>How Kadambari, ReadEra, KOReader, and Adobe Liquid Mode compare on privacy, reflow accuracy, and binary size.</p>
+          </a>
+          <a class="post-card" href="/blog/cutting-flutter-rust-app-from-100mb-to-under-20mb">
+            <div class="post-meta"><span>Engineering</span><span aria-hidden="true">&middot;</span><time datetime="2026-12-22">2026-12-22</time></div>
+            <h3>Cutting a Flutter + Rust Reader App Under 20 MB</h3>
+            <p>Removing PDFium and ML Kit OCR, dropping regex and chrono, and moving to a zero-disk compressed dictionary.</p>
+          </a>
+          <a class="post-card" href="/blog/how-to-read-two-column-academic-pdfs-on-phone">
+            <div class="post-meta"><span>Guides</span><span aria-hidden="true">&middot;</span><time datetime="2026-12-22">2026-12-22</time></div>
+            <h3>How to Read Two-Column Academic PDFs on a Phone</h3>
+            <p>Gutter detection, header stripping, X-Ray Source Peek, and exporting citations to Obsidian Markdown.</p>
+          </a>
+        </div>
+        <p class="blog-more"><a class="icon-pill" href="/blog">Browse all articles &rarr;</a></p>
+      </div>
+    </section>
+
+    <section id="faq" class="section section-last home-faq">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-kicker">FAQ</div>
+          <h2>Common Questions</h2>
+        </div>
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary>What is Kadambari (kadambari.xyz)?</summary>
+            <p>Kadambari (kadambari.xyz) is a free, open-source, offline, under-20 MB Rust-powered PDF-to-reflow mobile book reader for Android and iOS. It is software unrelated to Bāṇabhaṭṭa&rsquo;s 7th-century Sanskrit novel of the same name.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Does Kadambari upload my PDFs to the cloud?</summary>
+            <p>No. Android release builds do not declare <code>android.permission.INTERNET</code> at all, so the app cannot connect to any server. All parsing, storage, search, highlights, and dictionary lookups run locally on your device.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Which file formats does Kadambari support?</summary>
+            <p>Kadambari imports PDF, EPUB, DOCX, DOC, TXT, and MOBI files, supports right-to-left and Indic scripts, and exports notes and highlights to EPUB 3 and Obsidian-compatible Markdown.</p>
+          </details>
+          <details class="faq-item">
+            <summary>How is Kadambari under 20 MB?</summary>
+            <p>Instead of bundling PDFium or Chromium WebViews, Kadambari uses pure-Rust <code>lopdf</code> for text extraction, OS-native <code>PdfRenderer</code> (Android) and <code>PDFKit</code> (iOS) for source page peeks, <code>opt-level = &quot;z&quot;</code> Rust compilation without <code>regex</code> or <code>chrono</code>, and a block-compressed zero-disk offline dictionary (<code>kdict</code>).</p>
+          </details>
         </div>
       </div>
     </section>
@@ -457,9 +622,15 @@ open ios/Runner.xcworkspace
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <div class="footer-brand"><img class="brand-logo" src="assets/kadambari-mark.png" alt="" width="24" height="24" /><span><strong>KADAMBARI</strong> &middot; Free &amp; Offline Book Reader</span></div>
+      <div class="footer-brand"><img class="brand-logo" src="/assets/kadambari-mark.png" alt="" width="24" height="24" /><span><strong>KADAMBARI</strong> &middot; Free &amp; Offline Book Reader</span></div>
       <button id="ex-libris-btn" class="ex-libris-btn" type="button">Ex Libris &middot; Read a little note</button>
-      <div>
+      <div class="footer-links">
+        <a href="/blog">Blog</a>
+        &nbsp;&middot;&nbsp;
+        <a href="/rss.xml">RSS</a>
+        &nbsp;&middot;&nbsp;
+        <a href="/llms.txt">llms.txt</a>
+        &nbsp;&middot;&nbsp;
         <a href="https://github.com/VirajRaundal/kadambari" target="_blank" rel="noopener" data-track="github">Source Code</a>
         &nbsp;&middot;&nbsp;
         <a href="https://github.com/VirajRaundal/kadambari/blob/main/LICENSE" target="_blank" rel="noopener">License</a>
@@ -469,6 +640,6 @@ open ios/Runner.xcworkspace
       <p id="ex-libris-quote"></p>
     </div>
   </footer>
-  <script src="app.js"></script>
+  <script src="/app.js"></script>
 </body>
 </html>
