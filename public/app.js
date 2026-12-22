@@ -545,26 +545,18 @@
     }
   });
 
-  // Anonymous, cookieless aggregate counters (no IPs, no user IDs, respects DNT/GPC).
+  // Vercel Web Analytics (cookieless page views on Hobby; custom click events activate on Pro).
+  // Respects DNT/GPC and skips localhost previews.
   const isLocalHost = location.hostname === 'localhost' || location.hostname === '127.0.0.1';
   const optOut = navigator.doNotTrack === '1' || /** @type {any} */ (navigator).globalPrivacyControl === true;
-  /** @param {'visit' | 'github' | 'support' | 'download'} event */
-  const sendEvent = (event) => {
-    if (isLocalHost || optOut) return;
-    const payload = JSON.stringify({ event });
-    try {
-      if (navigator.sendBeacon?.('/api/e', new Blob([payload], { type: 'application/json' }))) return;
-      fetch('/api/e', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: payload, keepalive: true }).catch(() => {});
-    } catch { /* ignore */ }
-  };
-
-  sendEvent('visit');
   /** @param {MouseEvent} ev */
   const onTrackedClick = (ev) => {
-    if (ev.type === 'auxclick' && ev.button !== 1) return;
+    if (isLocalHost || optOut || (ev.type === 'auxclick' && ev.button !== 1)) return;
     const el = /** @type {HTMLElement | null} */ (ev.target)?.closest('[data-track]');
     const event = el?.getAttribute('data-track');
-    if (event === 'github' || event === 'support' || event === 'download') sendEvent(event);
+    if (event === 'github' || event === 'support' || event === 'download') {
+      /** @type {any} */ (window).va?.('event', { name: event });
+    }
   };
   document.addEventListener('click', onTrackedClick, { capture: true });
   document.addEventListener('auxclick', onTrackedClick, { capture: true });
